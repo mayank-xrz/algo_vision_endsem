@@ -210,3 +210,127 @@ label,
   border-radius: 50%;
   display: inline-block;
 }
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1.04fr;
+  align-items: center;
+  gap: clamp(18px, 4vw, 70px);
+  padding-block: clamp(28px, 3.4vw, 55px);
+}
+.hero-copy {
+  padding-block: 12px;
+}
+h1,
+h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.065em;
+  line-height: 1;
+}
+h1 em,
+h2 em {
+  color: var(--violet);
+  font-weight: 400;
+}
+.hero h1 {
+  font-size: clamp(60px, 6.8vw, 108px);
+  margin: 25px 0 21px;
+  line-height: 0.99;
+}
+.lede {
+  color: var(--muted);
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.65;
+  max-width: 400px;
+}
+.hero-copy .actions {
+  margin-top: 26px;
+}
+.hero-stats {
+  display: flex;
+  margin-top: clamp(32px, 3.5vw, 58px);
+}
+.hero-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding-inline: clamp(15px, 2vw, 34px);
+  border-left: 1px solid var(--line);
+}
+.hero-stats div:first-child {
+  border: 0;
+  padding-left: 0;
+}
+.hero-stats dt {
+  font: 10px var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.hero-stats dd {
+  font: 27px/1 var(--serif);
+  margin-bottom: 6px;
+}
+.specimen {
+  position: relative;
+  isolation: isolate;
+  height: clamp(415px, 37vw, 550px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: radial-gradient(
+    ellipse at 51% 52%,
+    color-mix(in srgb, var(--violet) 10%, var(--ink)),
+    var(--ink) 75%
+  );
+}
+.specimen::before,
+.chart-bg {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--paper) 17%, transparent) 0.7px,
+    transparent 0.9px
+  );
+  background-size: 16px 16px;
+}
+.specimen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.65;
+}
+.spec-head,
+.specimen figcaption {
+  position: absolute;
+  left: 19px;
+  right: 19px;
+  z-index: 1;
+  pointer-events: none;
+}
+.spec-head {
+  top: 15px;
+}
+.view-toggle {
+  pointer-events: auto;
+  font: 10px var(--mono);
+  padding: 7px 9px;
+  background: var(--ink);
+  color: var(--muted);
+}
+.view-toggle[aria-pressed="true"] {
+  color: var(--violet);
+  border-color: var(--violet);
+}
+.specimen figcaption {
+  bottom: 15px;
+  color: var(--muted);
+  font-size: 9px;
+}
+.specimen figcaption b {
+  color: var(--violet);
+  margin-inline: 5px;
+}
+.spine-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
