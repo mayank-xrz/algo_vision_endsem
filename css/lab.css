@@ -1,0 +1,250 @@
+.lab-title {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.back-link {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.tags {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 18px 0 22px;
+}
+.tags span,
+.rate {
+  color: var(--muted);
+  font: 11px var(--mono);
+}
+.tags b {
+  color: var(--paper);
+  font-weight: 500;
+}
+.lesson-layout,
+.compare-grid,
+.notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.compare-grid,
+.notes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.box {
+  padding: clamp(15px, 2vw, 28px);
+  min-width: 0;
+}
+.box-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.box-title h2,
+.notes h2,
+.question h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(22px, 2vw, 32px);
+  letter-spacing: -0.035em;
+}
+.notes h3 {
+  font: 600 1rem var(--sans);
+  margin: 14px 0 5px;
+}
+.notes {
+  margin-top: 24px;
+}
+.notes li {
+  margin-bottom: 6px;
+}
+.notes ol {
+  padding-left: 20px;
+}
+.editor {
+  margin-bottom: 18px;
+}
+.editor summary,
+.definitions summary {
+  cursor: pointer;
+  font-weight: 550;
+}
+.editor .field-row {
+  margin-top: 16px;
+}
+.field-row label:first-child {
+  flex: 1 1 230px;
+}
+.field-row label.target {
+  max-width: 130px;
+}
+.hint,
+.legend,
+.definitions,
+.status-copy,
+.small-copy {
+  font-size: 0.81rem;
+  color: var(--muted);
+}
+.hint,
+.presets {
+  margin: 8px 0;
+}
+.presets {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  padding: 5px 9px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  font-size: 0.77rem;
+}
+.editor .actions {
+  margin-top: 14px;
+}
+.status-copy:not(:empty) {
+  margin-top: 8px;
+}
+.status-copy[data-error="true"] {
+  color: var(--violet);
+}
+.legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.key {
+  width: 11px;
+  height: 11px;
+  display: inline-block;
+  border: 1px solid var(--muted);
+  background: var(--line);
+}
+.key.active {
+  background: var(--violet);
+  border-color: var(--violet);
+}
+.key.done {
+  background: var(--paper);
+  border-color: var(--paper);
+}
+.chart {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background-color: var(--ink);
+}
+.bars {
+  display: flex;
+  align-items: stretch;
+  min-width: calc(var(--n) * 44px);
+  height: 210px;
+  padding: 12px 12px 0;
+}
+.column {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  color: var(--muted);
+  font: 10px var(--mono);
+  display: grid;
+  grid-template-rows: 1fr 40px;
+}
+.bar-track {
+  position: relative;
+  margin: 0;
+}
+.bar-track::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--base);
+  border-top: 1px solid var(--line);
+}
+.bar {
+  position: absolute;
+  left: 19%;
+  width: 62%;
+  top: var(--top);
+  height: var(--height);
+  min-height: 2px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--paper) 30%, var(--ink));
+  border: 1px solid var(--muted);
+}
+.active .bar {
+  background: var(--violet);
+  border-color: var(--violet);
+}
+.done .bar {
+  background: var(--paper);
+  border-color: var(--paper);
+}
+.barlab {
+  text-align: center;
+  align-self: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.barlab b,
+.barlab small {
+  display: block;
+}
+.barlab b {
+  color: var(--paper);
+}
+.graph {
+  width: 100%;
+  height: 180px;
+  display: block;
+}
+.graph line {
+  stroke: var(--muted);
+  stroke-width: 1.2;
+}
+.graph circle {
+  fill: var(--ink);
+  stroke: var(--muted);
+  stroke-width: 1.4;
+}
+.graph .active circle {
+  fill: var(--violet);
+  stroke: var(--violet);
+}
+.graph .done circle {
+  fill: var(--paper);
+  stroke: var(--paper);
+}
+.graph text {
+  fill: var(--paper);
+  font: 14px var(--mono);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.graph :is(.active, .done) text {
+  fill: var(--ink);
+}
+.waiting {
+  font: 12px var(--mono);
+  color: var(--muted);
+  margin: 4px 12px 10px;
+}
