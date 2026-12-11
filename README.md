@@ -1,6 +1,6 @@
 # AlgoVision
 
-Open [the standalone HTML](./AlgoVision.html) for the single-file edition, or use the editable files below.
+Open https://endsemalgo.netlify.app/ for the single-file edition, or use the editable files below.
 
 A browser-native rebuild of Mayank's [AlgoVision repository](https://github.com/mayank-xrz/algovision-end-sem). Open `index.html` in a modern browser. The HTML, styles, scripts, and icon are local, so it also runs offline. To publish, upload this folder to a static host. Hash links open individual lessons directly.
 
