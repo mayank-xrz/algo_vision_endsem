@@ -1,0 +1,212 @@
+:root {
+  color-scheme: dark;
+  /* Dominant field, supporting text and a single accent. All shades derive from these three. */
+  --ink: #111116;
+  --paper: #f4f1eb;
+  --violet: #bc9aff;
+  --muted: color-mix(in srgb, var(--paper) 66%, var(--ink));
+  --line: color-mix(in srgb, var(--paper) 15%, var(--ink));
+  --panel: color-mix(in srgb, var(--paper) 3%, var(--ink));
+  --tint: color-mix(in srgb, var(--violet) 10%, var(--ink));
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font: 16px/1.5 var(--sans);
+  background: var(--ink);
+  color: var(--paper);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 280px;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  background: transparent;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 4px;
+}
+h1,
+h2,
+h3,
+p,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+.sr-only,
+.skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip:focus {
+  position: fixed;
+  z-index: 5;
+  left: 1rem;
+  top: 1rem;
+  color: var(--ink);
+  background: var(--violet);
+  padding: 0.6rem;
+}
+.wrap {
+  width: min(100% - clamp(36px, 10vw, 160px), 1344px);
+  margin-inline: auto;
+}
+.topbar {
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner,
+.foot-row,
+.actions,
+.section-head,
+.spec-head,
+.specimen figcaption,
+.transport {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.nav-inner {
+  height: 76px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.38rem;
+  letter-spacing: -0.055em;
+  font-weight: 650;
+}
+nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 46px);
+}
+nav a {
+  position: relative;
+  padding: 8px 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+nav a[aria-current] {
+  color: var(--paper);
+}
+nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--violet);
+}
+.nav-launch,
+.view-toggle,
+.btn,
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 550;
+}
+.nav-launch,
+.view-toggle,
+.btn {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.nav-launch {
+  padding: 8px 15px;
+}
+.btn {
+  padding: 11px 16px;
+  min-height: 44px;
+}
+.btn.primary {
+  background: var(--violet);
+  color: var(--ink);
+  border-color: var(--violet);
+}
+.btn.primary:hover {
+  background: color-mix(in srgb, var(--violet) 84%, var(--paper));
+}
+button:not(:disabled):hover,
+.nav-launch:hover,
+.btn:not(.primary):hover {
+  border-color: var(--violet);
+}
+.text-link:hover,
+nav a:hover,
+.foot-row a:hover {
+  color: var(--violet);
+}
+.actions {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.eyebrow,
+.mono,
+.specimen figcaption,
+label,
+.results,
+.family-card small,
+.difficulty,
+.lesson-card footer,
+.minor {
+  font: 500 10px/1.5 var(--mono);
+  letter-spacing: 0.095em;
+  text-transform: uppercase;
+}
+.eyebrow,
+.mono {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow {
+  color: var(--violet);
+}
+.rule {
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--violet);
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  background: var(--violet);
+  border-radius: 50%;
+  display: inline-block;
+}
