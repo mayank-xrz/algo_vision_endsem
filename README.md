@@ -50,3 +50,22 @@ With Node.js installed, run `node --test tests/algorithms.test.cjs` from this fo
 | Generators, recursion and snapshots | Each algorithm yields trace events. Merge sort delegates to recursive generators with `yield*`. The recorder copies values and counters so earlier steps remain available. |
 | Playback state and routing | Timers drive autoplay. Hash routes and `URLSearchParams` support direct lesson links and shareable directory filters. |
 | Graphics and the browser lifecycle | The renderer projects 3D geometry onto Canvas 2D, sorts faces by depth, and tests pointer positions against visible faces. `requestAnimationFrame`, `ResizeObserver` and `AbortController` handle redraws, resizing and listener cleanup. |
+
+## Data structures and algorithms
+
+Worst-case time and auxiliary space below describe the algorithms themselves. The visualizer stores additional frames so a learner can step backward.
+
+| Lesson | Core idea | Worst-case time | Auxiliary space |
+| --- | --- | --- | --- |
+| Bubble sort | Compare adjacent values and swap inverted pairs. A pass with no swaps ends the run. | O(n²) | O(1) |
+| Selection sort | Scan for the minimum and move it to the front of the unsorted region. | O(n²) | O(1) |
+| Insertion sort | Save a key and shift larger values to make room for it. | O(n²) | O(1) |
+| Merge sort | Recursively sort two halves, then merge them. Take the left value on a tie to preserve order. | O(n log n) | O(n) |
+| Linear search | Check one element at a time until the first match. | O(n) | O(1) |
+| Binary search | Probe the midpoint of a sorted interval and discard one half. | O(log n) | O(1) |
+| Breadth-first search | Use an adjacency list, a first-in-first-out queue and a discovered set to visit nodes by level. | O(V + E) | O(V) |
+| Depth-first search | Use an adjacency list, a last-in-first-out stack and a discovered set to follow a branch before backtracking. | O(V + E) | O(V) |
+
+Here `n` is the number of array elements, `V` the number of graph vertices and `E` the number of edges. The lab also records comparisons, swaps, writes and node visits.
+
+**Try the connection between code and DSA.** In Bubble Sort, apply `4, 1, 4, -2` and press **Next**. The first comparison checks 4 against 1. The following step swaps them, moving the counters to one comparison, one swap and two writes.
