@@ -240,6 +240,58 @@ const Engine = (() => {
     yield action("miss", `Target ${target} is absent. Return −1.`);
   }
 
+  function* traverse(c, breadth) {
+    const waiting = [0],
+      discovered = new Set([0]),
+      order = [];
+    let front = 0;
+    const pending = () =>
+      breadth ? waiting.slice(front) : waiting.slice().reverse();
+    while (breadth ? front < waiting.length : waiting.length > 0) {
+      const node = breadth ? waiting[front++] : waiting.pop();
+      order.push(node);
+      c.visits++;
+      const opts = [...new Set([node, (node + 1) % 6, (node + 5) % 6])]
+        .sort()
+        .map(letter);
+      yield action(
+        "visit",
+        `Visit ${letter(node)}. Order so far: ${order.map(letter).join(" → ")}.`,
+        [node],
+        [...order],
+        question(
+          "Which node will be visited next?",
+          opts,
+          letter(node),
+          breadth
+            ? "The oldest queued node is next."
+            : "The node on top of the stack is next.",
+        ),
+        pending(),
+      );
+      const neighbors = breadth ? graph[node] : [...graph[node]].reverse();
+      for (const next of neighbors) {
+        if (discovered.has(next)) continue;
+        discovered.add(next);
+        waiting.push(next);
+        yield action(
+          "add",
+          `Discover ${letter(next)} from ${letter(node)} and add it to the ${breadth ? "queue" : "stack"}.`,
+          [next],
+          [...order],
+          null,
+          pending(),
+        );
+      }
+    }
+    yield action(
+      "done",
+      `Traversal complete: ${order.map(letter).join(" → ")}.`,
+      [],
+      [...order],
+    );
+  }
+
   const numeric = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
   function parse(raw, targetText, id, sort = false) {
     const tokens = raw.split(",").map((s) => s.trim());
@@ -272,19 +324,27 @@ const Engine = (() => {
       "insertion-sort": insertion,
       "merge-sort": merge,
     };
-    const sorter = sorters[id];
-    const run = sorter ? sorter(a, counts) : search(a, counts, input.target, id === "binary-search");
+    const isGraph = ["breadth-first-search", "depth-first-search"].includes(id);
+    const run = sorters[id]
+      ? sorters[id](a, counts)
+      : isGraph
+        ? traverse(counts, id === "breadth-first-search")
+        : search(a, counts, input.target, id === "binary-search");
     const frames = [];
     const record = (step) =>
       frames.push({ ...step, values: [...a], counts: { ...counts } });
     record(
       action(
         "init",
-        sorter ? "Read the input array. Indices start at zero." : `Search the array for ${input.target}.`,
+        isGraph
+          ? "Start at A. It is discovered and waiting to be visited."
+          : sorters[id]
+            ? "Read the input array. Indices start at zero."
+            : `Search the array for ${input.target}.`,
         [],
         [],
         null,
-        [],
+        isGraph ? [0] : [],
       ),
     );
     for (const step of run) record(step);
