@@ -527,3 +527,110 @@ select {
 .station-map a:hover {
   color: var(--violet);
 }
+@media (max-width: 850px) {
+  .hero {
+    gap: 18px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero h1 {
+    font-size: clamp(53px, 7vw, 68px);
+  }
+  .family-card {
+    padding: 15px;
+    grid-template-columns: 1fr 60px;
+  }
+  .family-art {
+    width: 60px;
+  }
+  .lesson-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .nav-inner {
+    height: 62px;
+    gap: 10px;
+  }
+  .brand {
+    font-size: 1.1rem;
+    gap: 5px;
+  }
+  .brand img {
+    width: 23px;
+  }
+  .nav-launch {
+    display: none;
+  }
+  nav {
+    gap: 16px;
+  }
+  nav a {
+    font-size: 0.82rem;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    padding-block: 24px;
+  }
+  .hero-copy {
+    padding-block: 8px;
+  }
+  .hero h1 {
+    font-size: clamp(57px, 12vw, 78px);
+    margin: 18px 0 14px;
+  }
+  .lede {
+    max-width: 460px;
+  }
+  .hero-copy .actions {
+    margin-top: 18px;
+  }
+  .hero-stats {
+    margin-top: 26px;
+  }
+  .specimen {
+    height: clamp(345px, 86vw, 430px);
+  }
+  .collection {
+    padding-top: 24px;
+  }
+  .family-grid,
+  .lesson-grid {
+    grid-template-columns: 1fr;
+  }
+  .family-card {
+    grid-template-columns: 1fr 88px;
+    min-height: 96px;
+    padding: 14px 20px;
+  }
+  .family-art {
+    width: 88px;
+  }
+  .section-head {
+    gap: 8px;
+  }
+  .text-link {
+    font-size: 0.76rem;
+  }
+  .foot-row {
+    padding-block: 12px;
+    gap: 12px;
+  }
+  .foot-row > span {
+    display: none;
+  }
+  .filters {
+    padding: 14px;
+  }
+  .filters label:first-child {
+    flex-basis: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition: none !important;
+  }
+}
