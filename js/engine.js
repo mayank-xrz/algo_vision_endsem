@@ -154,6 +154,48 @@ const Engine = (() => {
     }
   }
 
+  function* merge(a, c, lo = 0, hi = a.length) {
+    if (hi - lo < 2) return;
+    const mid = Math.floor((lo + hi) / 2);
+    yield action(
+      "split",
+      `Split indices ${lo}–${hi - 1} into two runs at index ${mid}.`,
+      [lo, mid],
+    );
+    yield* merge(a, c, lo, mid);
+    yield* merge(a, c, mid, hi);
+    const left = a.slice(lo, mid),
+      right = a.slice(mid, hi);
+    let i = 0,
+      j = 0;
+    for (let k = lo; k < hi; k++) {
+      let takeLeft = j === right.length;
+      if (i < left.length && j < right.length) {
+        c.comparisons++;
+        takeLeft = left[i] <= right[j];
+        yield action(
+          "compare",
+          `Compare the run heads ${left[i]} and ${right[j]} in temporary storage.`,
+          [],
+          [],
+          question(
+            "Which run supplies the next value?",
+            ["Left", "Right"],
+            takeLeft ? "Left" : "Right",
+            "Take the smaller head. On a tie, take the left one to preserve order.",
+          ),
+        );
+      }
+      a[k] = takeLeft ? left[i++] : right[j++];
+      c.writes++;
+      yield action(
+        takeLeft ? "left" : "right",
+        `Write ${a[k]} from the ${takeLeft ? "left" : "right"} run into index ${k}.`,
+        [k],
+      );
+    }
+  }
+
   const numeric = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
   function parse(raw, targetText, id, sort = false) {
     const tokens = raw.split(",").map((s) => s.trim());
@@ -184,6 +226,7 @@ const Engine = (() => {
       "bubble-sort": bubble,
       "selection-sort": selection,
       "insertion-sort": insertion,
+      "merge-sort": merge,
     };
     const sorter = sorters[id];
     if (!sorter) throw Error("Unknown sorting lesson.");
