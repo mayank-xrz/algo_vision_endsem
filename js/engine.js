@@ -65,6 +65,49 @@ const Engine = (() => {
     }
   }
 
+  function* selection(a, c) {
+    for (let start = 0; start < a.length - 1; start++) {
+      let min = start;
+      const fixed = range(0, start);
+      for (let i = start + 1; i < a.length; i++) {
+        c.comparisons++;
+        const smaller = a[i] < a[min];
+        yield action(
+          "compare",
+          `Test ${a[i]} against the current minimum ${a[min]}.`,
+          [min, i],
+          fixed,
+          question(
+            "Which index holds the minimum after this test?",
+            [min, i].map(String),
+            String(smaller ? i : min),
+            "A strictly smaller value replaces the current minimum.",
+          ),
+        );
+        if (smaller) {
+          min = i;
+          yield action(
+            "min",
+            `The new minimum is ${a[min]} at index ${min}.`,
+            [min],
+            fixed,
+          );
+        }
+      }
+      if (min !== start) {
+        [a[start], a[min]] = [a[min], a[start]];
+        c.swaps++;
+        c.writes += 2;
+        yield action(
+          "swap",
+          `Place the minimum ${a[start]} at index ${start}.`,
+          [start, min],
+          fixed,
+        );
+      }
+    }
+  }
+
   const numeric = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
   function parse(raw, targetText, id, sort = false) {
     const tokens = raw.split(",").map((s) => s.trim());
@@ -93,6 +136,7 @@ const Engine = (() => {
       counts = { comparisons: 0, swaps: 0, writes: 0, visits: 0 };
     const sorters = {
       "bubble-sort": bubble,
+      "selection-sort": selection,
     };
     const sorter = sorters[id];
     if (!sorter) throw Error("Unknown sorting lesson.");
