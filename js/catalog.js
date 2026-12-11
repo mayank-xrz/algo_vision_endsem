@@ -186,3 +186,113 @@ const Lessons = [
       "def depth_first_search(graph, start):\n    stack = [start]\n    discovered = {start}\n    order = []\n    while stack:\n        node = stack.pop()\n        order.append(node)\n        for neighbor in reversed(graph.get(node, [])):\n            if neighbor not in discovered:\n                discovered.add(neighbor)\n                stack.append(neighbor)\n    return order",
   },
 ];
+
+// Text after | marks the trace event for that line. It is removed from the displayed program.
+const Listings = {
+  "bubble-sort": `function bubbleSort(a) { | init
+  for (let end = a.length - 1; end > 0; end--) {
+    let swapped = false;
+    for (let i = 0; i < end; i++) {
+      if (a[i] > a[i + 1]) { | compare
+        [a[i], a[i + 1]] = [a[i + 1], a[i]]; | swap
+        swapped = true;
+      }
+    }
+    if (!swapped) break; | pass
+  }
+  return a; | done
+}`,
+  "selection-sort": `function selectionSort(a) { | init
+  for (let start = 0; start < a.length - 1; start++) {
+    let min = start;
+    for (let i = start + 1; i < a.length; i++) {
+      if (a[i] < a[min]) { | compare
+        min = i; | min
+      }
+    }
+    if (min !== start) {
+      [a[start], a[min]] = [a[min], a[start]]; | swap
+    }
+  }
+  return a; | done
+}`,
+  "insertion-sort": `function insertionSort(a) { | init
+  for (let i = 1; i < a.length; i++) {
+    const key = a[i]; | key
+    let j = i - 1;
+    while (j >= 0 && a[j] > key) { | compare
+      a[j + 1] = a[j]; | shift
+      j--;
+    }
+    a[j + 1] = key; | place
+  }
+  return a; | done
+}`,
+  "merge-sort": `function mergeSort(a, lo = 0, hi = a.length) { | init
+  if (hi - lo < 2) return a;
+  const mid = Math.floor((lo + hi) / 2); | split
+  mergeSort(a, lo, mid);
+  mergeSort(a, mid, hi);
+  const left = a.slice(lo, mid);
+  const right = a.slice(mid, hi);
+  let i = 0, j = 0;
+  for (let k = lo; k < hi; k++) {
+    if (j === right.length || | compare
+        (i < left.length && left[i] <= right[j])) { | compare
+      a[k] = left[i++]; | left
+    } else {
+      a[k] = right[j++]; | right
+    }
+  }
+  return a; | done
+}`,
+  "linear-search": `function linearSearch(a, target) { | init
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] === target) { | probe
+      return i; | found
+    }
+  }
+  return -1; | miss
+}`,
+  "binary-search": `function binarySearch(a, target) { | init
+  let lo = 0, hi = a.length - 1;
+  while (lo <= hi) {
+    const mid = Math.floor((lo + hi) / 2); | probe
+    if (a[mid] === target) return mid; | found
+    if (a[mid] < target) {
+      lo = mid + 1; | raise
+    } else {
+      hi = mid - 1; | lower
+    }
+  }
+  return -1; | miss
+}`,
+  "breadth-first-search": `function bfs(graph, start) {
+  const queue = [start], seen = new Set(queue); | init
+  const order = [];
+  for (let head = 0; head < queue.length; head++) {
+    const node = queue[head]; | visit
+    order.push(node); | visit
+    for (const next of graph[node]) {
+      if (seen.has(next)) continue;
+      seen.add(next); | add
+      queue.push(next); | add
+    }
+  }
+  return order; | done
+}`,
+  "depth-first-search": `function dfs(graph, start) {
+  const stack = [start], seen = new Set(stack); | init
+  const order = [];
+  while (stack.length) {
+    const node = stack.pop(); | visit
+    order.push(node); | visit
+    for (const next of [...graph[node]].reverse()) {
+      if (seen.has(next)) continue;
+      seen.add(next); | add
+      stack.push(next); | add
+    }
+  }
+  return order; | done
+}`,
+};
