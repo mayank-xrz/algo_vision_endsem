@@ -108,6 +108,52 @@ const Engine = (() => {
     }
   }
 
+  function* insertion(a, c) {
+    for (let i = 1; i < a.length; i++) {
+      const key = a[i];
+      let j = i - 1;
+      yield action(
+        "key",
+        `Save ${key} as the key. The prefix to its left is ordered.`,
+        [i],
+        range(0, i),
+      );
+      while (j >= 0) {
+        c.comparisons++;
+        const shift = a[j] > key;
+        yield action(
+          "compare",
+          `Compare ${a[j]} with the saved key ${key}.`,
+          [j],
+          [],
+          question(
+            `Should ${a[j]} shift right?`,
+            ["Shift right", "Stop shifting"],
+            shift ? "Shift right" : "Stop shifting",
+            "Only values larger than the saved key need to move.",
+          ),
+        );
+        if (!shift) break;
+        a[j + 1] = a[j];
+        c.writes++;
+        yield action(
+          "shift",
+          `Shift ${a[j]} to index ${j + 1}. The saved key is still ${key}.`,
+          [j, j + 1],
+        );
+        j--;
+      }
+      a[j + 1] = key;
+      c.writes++;
+      yield action(
+        "place",
+        `Insert ${key} at index ${j + 1}.`,
+        [j + 1],
+        range(0, i + 1),
+      );
+    }
+  }
+
   const numeric = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
   function parse(raw, targetText, id, sort = false) {
     const tokens = raw.split(",").map((s) => s.trim());
@@ -137,6 +183,7 @@ const Engine = (() => {
     const sorters = {
       "bubble-sort": bubble,
       "selection-sort": selection,
+      "insertion-sort": insertion,
     };
     const sorter = sorters[id];
     if (!sorter) throw Error("Unknown sorting lesson.");
