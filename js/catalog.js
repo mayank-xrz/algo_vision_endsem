@@ -296,3 +296,50 @@ const Listings = {
   return order; | done
 }`,
 };
+const PythonLines = {
+  "bubble-sort": {
+    init: [1],
+    compare: [5],
+    swap: [6, 7],
+    pass: [8, 9],
+    done: [10],
+  },
+  "selection-sort": { init: [1], compare: [5], min: [6], swap: [8], done: [9] },
+  "insertion-sort": {
+    init: [1],
+    key: [3],
+    compare: [5],
+    shift: [6, 7],
+    place: [8],
+    done: [9],
+  },
+  "merge-sort": {
+    init: [1],
+    split: [5, 6, 7],
+    compare: [11],
+    left: [12, 13],
+    right: [15, 16],
+    done: [18],
+  },
+  "linear-search": { init: [1], probe: [2, 3], found: [4], miss: [5] },
+  "binary-search": {
+    init: [1, 2],
+    probe: [4, 5],
+    found: [6],
+    raise: [7, 8],
+    lower: [9, 10],
+    miss: [11],
+  },
+  "breadth-first-search": {
+    init: [4, 5],
+    visit: [8, 9],
+    add: [12, 13],
+    done: [14],
+  },
+  "depth-first-search": {
+    init: [2, 3],
+    visit: [6, 7],
+    add: [10, 11],
+    done: [12],
+  },
+};
