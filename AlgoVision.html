@@ -1,0 +1,3102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111116" />
+    <meta
+      name="description"
+      content="Explore eight sorting, searching and graph algorithms through an interactive anatomical atlas and step-by-step simulations."
+    />
+    <title>AlgoVision · Algorithm atlas</title>
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSI+PGcgZmlsbD0iI0JDOUFGRiI+PHBhdGggZD0iTTIgMjQgMTIgNGg2TDggMjR6Ii8+PHBhdGggZD0ibTE0IDE1IDQtOCAxMiAyMWgtOHoiLz48cGF0aCBkPSJtMTAgMjcgMy02aDVsMyA2eiIvPjwvZz48L3N2Zz4K" type="image/svg+xml" />
+    <style>
+:root {
+  color-scheme: dark;
+  /* Dominant field, supporting text and a single accent. All shades derive from these three. */
+  --ink: #111116;
+  --paper: #f4f1eb;
+  --violet: #bc9aff;
+  --muted: color-mix(in srgb, var(--paper) 66%, var(--ink));
+  --line: color-mix(in srgb, var(--paper) 15%, var(--ink));
+  --panel: color-mix(in srgb, var(--paper) 3%, var(--ink));
+  --tint: color-mix(in srgb, var(--violet) 10%, var(--ink));
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font: 16px/1.5 var(--sans);
+  background: var(--ink);
+  color: var(--paper);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 280px;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  background: transparent;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 4px;
+}
+h1,
+h2,
+h3,
+p,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+.sr-only,
+.skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip:focus {
+  position: fixed;
+  z-index: 5;
+  left: 1rem;
+  top: 1rem;
+  color: var(--ink);
+  background: var(--violet);
+  padding: 0.6rem;
+}
+.wrap {
+  width: min(100% - clamp(36px, 10vw, 160px), 1344px);
+  margin-inline: auto;
+}
+.topbar {
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner,
+.foot-row,
+.actions,
+.section-head,
+.spec-head,
+.specimen figcaption,
+.transport {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.nav-inner {
+  height: 76px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.38rem;
+  letter-spacing: -0.055em;
+  font-weight: 650;
+}
+nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 46px);
+}
+nav a {
+  position: relative;
+  padding: 8px 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+nav a[aria-current] {
+  color: var(--paper);
+}
+nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--violet);
+}
+.nav-launch,
+.view-toggle,
+.btn,
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 550;
+}
+.nav-launch,
+.view-toggle,
+.btn {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.nav-launch {
+  padding: 8px 15px;
+}
+.btn {
+  padding: 11px 16px;
+  min-height: 44px;
+}
+.btn.primary {
+  background: var(--violet);
+  color: var(--ink);
+  border-color: var(--violet);
+}
+.btn.primary:hover {
+  background: color-mix(in srgb, var(--violet) 84%, var(--paper));
+}
+button:not(:disabled):hover,
+.nav-launch:hover,
+.btn:not(.primary):hover {
+  border-color: var(--violet);
+}
+.text-link:hover,
+nav a:hover,
+.foot-row a:hover {
+  color: var(--violet);
+}
+.actions {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.eyebrow,
+.mono,
+.specimen figcaption,
+label,
+.results,
+.family-card small,
+.difficulty,
+.lesson-card footer,
+.minor {
+  font: 500 10px/1.5 var(--mono);
+  letter-spacing: 0.095em;
+  text-transform: uppercase;
+}
+.eyebrow,
+.mono {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow {
+  color: var(--violet);
+}
+.rule {
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--violet);
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  background: var(--violet);
+  border-radius: 50%;
+  display: inline-block;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1.04fr;
+  align-items: center;
+  gap: clamp(18px, 4vw, 70px);
+  padding-block: clamp(28px, 3.4vw, 55px);
+}
+.hero-copy {
+  padding-block: 12px;
+}
+h1,
+h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.065em;
+  line-height: 1;
+}
+h1 em,
+h2 em {
+  color: var(--violet);
+  font-weight: 400;
+}
+.hero h1 {
+  font-size: clamp(60px, 6.8vw, 108px);
+  margin: 25px 0 21px;
+  line-height: 0.99;
+}
+.lede {
+  color: var(--muted);
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.65;
+  max-width: 400px;
+}
+.hero-copy .actions {
+  margin-top: 26px;
+}
+.hero-stats {
+  display: flex;
+  margin-top: clamp(32px, 3.5vw, 58px);
+}
+.hero-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding-inline: clamp(15px, 2vw, 34px);
+  border-left: 1px solid var(--line);
+}
+.hero-stats div:first-child {
+  border: 0;
+  padding-left: 0;
+}
+.hero-stats dt {
+  font: 10px var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.hero-stats dd {
+  font: 27px/1 var(--serif);
+  margin-bottom: 6px;
+}
+.specimen {
+  position: relative;
+  isolation: isolate;
+  height: clamp(415px, 37vw, 550px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: radial-gradient(
+    ellipse at 51% 52%,
+    color-mix(in srgb, var(--violet) 10%, var(--ink)),
+    var(--ink) 75%
+  );
+}
+.specimen::before,
+.chart-bg {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--paper) 17%, transparent) 0.7px,
+    transparent 0.9px
+  );
+  background-size: 16px 16px;
+}
+.specimen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.65;
+}
+.spec-head,
+.specimen figcaption {
+  position: absolute;
+  left: 19px;
+  right: 19px;
+  z-index: 1;
+  pointer-events: none;
+}
+.spec-head {
+  top: 15px;
+}
+.view-toggle {
+  pointer-events: auto;
+  font: 10px var(--mono);
+  padding: 7px 9px;
+  background: var(--ink);
+  color: var(--muted);
+}
+.view-toggle[aria-pressed="true"] {
+  color: var(--violet);
+  border-color: var(--violet);
+}
+.specimen figcaption {
+  bottom: 15px;
+  color: var(--muted);
+  font-size: 9px;
+}
+.specimen figcaption b {
+  color: var(--violet);
+  margin-inline: 5px;
+}
+.spine-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.collection {
+  padding-block: 34px 62px;
+  border-top: 1px solid var(--line);
+}
+.section-head {
+  align-items: flex-end;
+  margin-bottom: 24px;
+}
+.section-head h2 {
+  font-size: clamp(40px, 4vw, 62px);
+  margin-top: 10px;
+}
+.section-head h2 span {
+  color: var(--violet);
+}
+.text-link {
+  color: var(--muted);
+  padding-block: 5px;
+}
+.family-grid,
+.lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.family-card,
+.lesson-card,
+.box,
+.filters {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.family-card,
+.lesson-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  transition:
+    border-color 0.18s,
+    translate 0.18s;
+}
+.family-card:hover,
+.lesson-card:hover {
+  border-color: var(--violet);
+  translate: 0 -2px;
+}
+.family-card {
+  padding: 22px;
+  min-height: 125px;
+  display: grid;
+  grid-template-columns: 1fr 88px;
+  align-items: center;
+}
+.family-card small,
+.difficulty {
+  color: var(--muted);
+}
+.family-card h3 {
+  font: normal clamp(25px, 2.1vw, 36px) var(--serif);
+  letter-spacing: -0.045em;
+  margin-top: 6px;
+}
+.family-art {
+  width: 88px;
+  height: 66px;
+}
+.site-foot {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+.foot-row {
+  min-height: 75px;
+  font-size: 0.75rem;
+  flex-wrap: wrap;
+}
+.foot-row .brand {
+  font-size: 1rem;
+  color: var(--paper);
+}
+.inside {
+  padding-block: clamp(28px, 4vw, 66px) 66px;
+  min-height: 65vh;
+}
+.inside h1,
+.station-copy h1 {
+  font-size: clamp(45px, 5.5vw, 84px);
+  margin-block: 14px 20px;
+}
+.filters,
+.field-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.filters {
+  padding: 20px;
+  margin-block: 28px 16px;
+}
+label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+}
+input:not([type="range"]):not([type="checkbox"]),
+select {
+  min-height: 42px;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 8px 12px;
+  font: 14px var(--sans);
+  min-width: 0;
+}
+.filters label {
+  flex: 1 1 125px;
+}
+.filters label:first-child {
+  flex-grow: 2;
+}
+.results {
+  margin: 18px 0;
+  color: var(--muted);
+}
+.lesson-card {
+  padding: 20px;
+}
+.lesson-card .card-top,
+.lesson-card footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.lesson-card h2 {
+  font-size: clamp(27px, 2.6vw, 40px);
+  margin-block: 20px 10px;
+}
+.lesson-card p,
+.body-copy {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.lesson-card footer {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--violet);
+  text-transform: none;
+}
+.station-copy h1 {
+  max-width: 560px;
+}
+.station-pager {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+.station-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 25px;
+}
+.station-links a {
+  font: 11px var(--mono);
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.station-links [aria-current] {
+  background: var(--violet);
+  color: var(--ink);
+}
+.station-map {
+  margin-top: 20px;
+}
+.station-map summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+.station-map ul {
+  padding-inline-start: 22px;
+  columns: 2;
+}
+.station-map a:hover {
+  color: var(--violet);
+}
+@media (max-width: 850px) {
+  .hero {
+    gap: 18px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero h1 {
+    font-size: clamp(53px, 7vw, 68px);
+  }
+  .family-card {
+    padding: 15px;
+    grid-template-columns: 1fr 60px;
+  }
+  .family-art {
+    width: 60px;
+  }
+  .lesson-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .nav-inner {
+    height: 62px;
+    gap: 10px;
+  }
+  .brand {
+    font-size: 1.1rem;
+    gap: 5px;
+  }
+  .brand img {
+    width: 23px;
+  }
+  .nav-launch {
+    display: none;
+  }
+  nav {
+    gap: 16px;
+  }
+  nav a {
+    font-size: 0.82rem;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    padding-block: 24px;
+  }
+  .hero-copy {
+    padding-block: 8px;
+  }
+  .hero h1 {
+    font-size: clamp(57px, 12vw, 78px);
+    margin: 18px 0 14px;
+  }
+  .lede {
+    max-width: 460px;
+  }
+  .hero-copy .actions {
+    margin-top: 18px;
+  }
+  .hero-stats {
+    margin-top: 26px;
+  }
+  .specimen {
+    height: clamp(345px, 86vw, 430px);
+  }
+  .collection {
+    padding-top: 24px;
+  }
+  .family-grid,
+  .lesson-grid {
+    grid-template-columns: 1fr;
+  }
+  .family-card {
+    grid-template-columns: 1fr 88px;
+    min-height: 96px;
+    padding: 14px 20px;
+  }
+  .family-art {
+    width: 88px;
+  }
+  .section-head {
+    gap: 8px;
+  }
+  .text-link {
+    font-size: 0.76rem;
+  }
+  .foot-row {
+    padding-block: 12px;
+    gap: 12px;
+  }
+  .foot-row > span {
+    display: none;
+  }
+  .filters {
+    padding: 14px;
+  }
+  .filters label:first-child {
+    flex-basis: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition: none !important;
+  }
+}
+
+</style>
+    <style>
+.lab-title {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.back-link {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.tags {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 18px 0 22px;
+}
+.tags span,
+.rate {
+  color: var(--muted);
+  font: 11px var(--mono);
+}
+.tags b {
+  color: var(--paper);
+  font-weight: 500;
+}
+.lesson-layout,
+.compare-grid,
+.notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.compare-grid,
+.notes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.box {
+  padding: clamp(15px, 2vw, 28px);
+  min-width: 0;
+}
+.box-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.box-title h2,
+.notes h2,
+.question h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(22px, 2vw, 32px);
+  letter-spacing: -0.035em;
+}
+.notes h3 {
+  font: 600 1rem var(--sans);
+  margin: 14px 0 5px;
+}
+.notes {
+  margin-top: 24px;
+}
+.notes li {
+  margin-bottom: 6px;
+}
+.notes ol {
+  padding-left: 20px;
+}
+.editor {
+  margin-bottom: 18px;
+}
+.editor summary,
+.definitions summary {
+  cursor: pointer;
+  font-weight: 550;
+}
+.editor .field-row {
+  margin-top: 16px;
+}
+.field-row label:first-child {
+  flex: 1 1 230px;
+}
+.field-row label.target {
+  max-width: 130px;
+}
+.hint,
+.legend,
+.definitions,
+.status-copy,
+.small-copy {
+  font-size: 0.81rem;
+  color: var(--muted);
+}
+.hint,
+.presets {
+  margin: 8px 0;
+}
+.presets {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  padding: 5px 9px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  font-size: 0.77rem;
+}
+.editor .actions {
+  margin-top: 14px;
+}
+.status-copy:not(:empty) {
+  margin-top: 8px;
+}
+.status-copy[data-error="true"] {
+  color: var(--violet);
+}
+.legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.key {
+  width: 11px;
+  height: 11px;
+  display: inline-block;
+  border: 1px solid var(--muted);
+  background: var(--line);
+}
+.key.active {
+  background: var(--violet);
+  border-color: var(--violet);
+}
+.key.done {
+  background: var(--paper);
+  border-color: var(--paper);
+}
+.chart {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background-color: var(--ink);
+}
+.bars {
+  display: flex;
+  align-items: stretch;
+  min-width: calc(var(--n) * 44px);
+  height: 210px;
+  padding: 12px 12px 0;
+}
+.column {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  color: var(--muted);
+  font: 10px var(--mono);
+  display: grid;
+  grid-template-rows: 1fr 40px;
+}
+.bar-track {
+  position: relative;
+  margin: 0;
+}
+.bar-track::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--base);
+  border-top: 1px solid var(--line);
+}
+.bar {
+  position: absolute;
+  left: 19%;
+  width: 62%;
+  top: var(--top);
+  height: var(--height);
+  min-height: 2px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--paper) 30%, var(--ink));
+  border: 1px solid var(--muted);
+}
+.active .bar {
+  background: var(--violet);
+  border-color: var(--violet);
+}
+.done .bar {
+  background: var(--paper);
+  border-color: var(--paper);
+}
+.barlab {
+  text-align: center;
+  align-self: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.barlab b,
+.barlab small {
+  display: block;
+}
+.barlab b {
+  color: var(--paper);
+}
+.graph {
+  width: 100%;
+  height: 180px;
+  display: block;
+}
+.graph line {
+  stroke: var(--muted);
+  stroke-width: 1.2;
+}
+.graph circle {
+  fill: var(--ink);
+  stroke: var(--muted);
+  stroke-width: 1.4;
+}
+.graph .active circle {
+  fill: var(--violet);
+  stroke: var(--violet);
+}
+.graph .done circle {
+  fill: var(--paper);
+  stroke: var(--paper);
+}
+.graph text {
+  fill: var(--paper);
+  font: 14px var(--mono);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.graph :is(.active, .done) text {
+  fill: var(--ink);
+}
+.waiting {
+  font: 12px var(--mono);
+  color: var(--muted);
+  margin: 4px 12px 10px;
+}
+.caption {
+  min-height: 55px;
+  margin: 14px 0 4px;
+}
+.frame-num {
+  color: var(--violet);
+  font: 11px var(--mono);
+}
+.timeline input {
+  width: 100%;
+  margin: 10px 0 16px;
+  accent-color: var(--violet);
+  cursor: pointer;
+}
+.timeline label {
+  display: block;
+}
+.transport {
+  flex-wrap: wrap;
+}
+.transport .btn {
+  padding: 7px 12px;
+  min-height: 38px;
+  font-size: 0.83rem;
+}
+.rate {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.rate select {
+  padding: 4px;
+  min-height: 34px;
+}
+.predict {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding: 16px 0 0;
+}
+.predict label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 0.9rem var(--sans);
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--paper);
+}
+input[type="checkbox"] {
+  accent-color: var(--violet);
+  width: 16px;
+  height: 16px;
+}
+.question {
+  margin-top: 12px;
+  border-left: 2px solid var(--violet);
+  padding: 14px;
+  background: var(--tint);
+}
+.question h3,
+.question p {
+  margin: 0 0 10px;
+}
+.question .feedback {
+  margin: 10px 0;
+}
+.scores {
+  font: 11px var(--mono);
+  color: var(--muted);
+  margin-top: 6px;
+}
+.metrics {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.metrics dt {
+  font: 10px var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.metrics dd {
+  font: 24px var(--serif);
+}
+.definitions {
+  margin-top: 10px;
+}
+.definitions p {
+  margin: 6px 0;
+}
+.code {
+  margin: 12px 0 0;
+  overflow-x: auto;
+  padding: 8px 0;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: 12px/1.8 var(--mono);
+  tab-size: 2;
+}
+.code-line {
+  display: block;
+  min-width: max-content;
+  padding: 0 12px 0 8px;
+  border-left: 2px solid transparent;
+}
+.code-line b {
+  display: inline-block;
+  min-width: 23px;
+  color: var(--muted);
+  user-select: none;
+  font-weight: 400;
+}
+.code-line.mark {
+  border-left-color: var(--violet);
+  background: var(--tint);
+  color: var(--violet);
+}
+.lesson-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.compare-controls {
+  margin-top: 16px;
+}
+.compare-controls .hint {
+  margin-top: 16px;
+}
+@media (max-width: 850px) {
+  .lesson-layout,
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 680px) {
+  .notes {
+    grid-template-columns: 1fr;
+  }
+  .box-title {
+    gap: 8px;
+  }
+  .bars {
+    height: 180px;
+  }
+  .family-card {
+    width: 100%;
+  }
+  .editor .btn {
+    font-size: 0.8rem;
+  }
+  .nav-inner nav {
+    gap: 12px;
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#/" aria-label="AlgoVision home"
+          ><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSI+PGcgZmlsbD0iI0JDOUFGRiI+PHBhdGggZD0iTTIgMjQgMTIgNGg2TDggMjR6Ii8+PHBhdGggZD0ibTE0IDE1IDQtOCAxMiAyMWgtOHoiLz48cGF0aCBkPSJtMTAgMjcgMy02aDVsMyA2eiIvPjwvZz48L3N2Zz4K" alt="" width="29" height="29" />AlgoVision</a
+        >
+        <nav aria-label="Main navigation">
+          <a href="#/" data-nav="atlas">Atlas</a
+          ><a href="#/directory" data-nav="directory">Directory</a
+          ><a href="#/compare" data-nav="compare">Compare</a>
+        </nav>
+        <a class="nav-launch" href="#/algorithms/bubble-sort"
+          >Open lab <span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </header>
+    <main id="content" tabindex="-1"></main>
+    <noscript
+      >Enable JavaScript to explore the atlas and run the simulations.</noscript
+    >
+    <footer class="site-foot">
+      <div class="wrap foot-row">
+        <a class="brand" href="#/"
+          ><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSI+PGcgZmlsbD0iI0JDOUFGRiI+PHBhdGggZD0iTTIgMjQgMTIgNGg2TDggMjR6Ii8+PHBhdGggZD0ibTE0IDE1IDQtOCAxMiAyMWgtOHoiLz48cGF0aCBkPSJtMTAgMjcgMy02aDVsMyA2eiIvPjwvZz48L3N2Zz4K" alt="" width="23" height="23" />AlgoVision</a
+        ><span>Interactive algorithm atlas</span
+        ><a href="#/directory">Lesson directory ↗</a>
+      </div>
+    </footer>
+    <template id="home-view">
+      <div class="wrap hero">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <i class="rule"></i> Interactive algorithm atlas
+          </p>
+          <h1>Anatomy of<br /><em>an algorithm.</em></h1>
+          <p class="lede">
+            Explore sorting, searching, and graph traversal through a living
+            spine. Pick a vertebra to see an algorithm in motion.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="#/atlas/1"
+              >Explore the atlas <span>↗</span></a
+            ><a class="btn quiet" href="#/directory"
+              >Browse lessons <span>→</span></a
+            >
+          </div>
+          <dl class="hero-stats">
+            <div>
+              <dt>Lessons</dt>
+              <dd>08</dd>
+            </div>
+            <div>
+              <dt>Categories</dt>
+              <dd>03</dd>
+            </div>
+            <div>
+              <dt>Vertebrae</dt>
+              <dd>24</dd>
+            </div>
+          </dl>
+        </div>
+        <figure class="specimen" id="specimen">
+          <div class="spec-head">
+            <span class="mono"><i class="dot"></i> Vertebral atlas</span
+            ><button type="button" class="view-toggle" aria-pressed="false">
+              Side profile ↔
+            </button>
+          </div>
+          <canvas
+            class="spine-canvas"
+            role="img"
+            aria-label="Interactive diagram of 24 vertebrae. Select a bone, or use Explore the atlas for keyboard navigation."
+          ></canvas>
+          <figcaption>
+            <span>Fig. 01 <b>/</b> Human spine</span
+            ><span class="view-label">Oblique view</span>
+          </figcaption>
+        </figure>
+      </div>
+      <section class="collection wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow"><i class="rule"></i> Lesson directory</p>
+            <h2>The collection<span>.</span></h2>
+          </div>
+          <a class="text-link" href="#/directory">View all 8 lessons ↗</a>
+        </div>
+        <div class="family-grid"></div>
+      </section>
+    </template>
+    <template id="directory-view">
+      <div class="wrap inside">
+        <p class="eyebrow"><i class="rule"></i> Algorithm atlas</p>
+        <h1>Lesson <em>directory.</em></h1>
+        <form class="filters" role="search" aria-label="Filter algorithms">
+          <label
+            >Search by name<input
+              type="search"
+              name="q"
+              placeholder="e.g. Merge Sort"
+              autocomplete="off"
+          /></label>
+          <label
+            >Category<select name="category">
+              <option value="">All categories</option>
+              <option>Sorting</option>
+              <option>Searching</option>
+              <option>Graphs</option>
+            </select></label
+          >
+          <label
+            >Difficulty<select name="difficulty">
+              <option value="">All levels</option>
+              <option>Beginner</option>
+              <option>Intermediate</option>
+            </select></label
+          >
+          <button class="btn" type="reset">Clear filters</button>
+        </form>
+        <p class="results mono" role="status"></p>
+        <div class="lesson-grid"></div>
+      </div>
+    </template>
+    <template id="player-controls">
+      <div class="timeline">
+        <input type="range" aria-label="Simulation step" />
+      </div>
+      <div class="transport">
+        <div class="actions">
+          <button class="btn primary" data-act="play">Play ▷</button
+          ><button class="btn" data-act="back">← Previous</button
+          ><button class="btn" data-act="next">Next →</button
+          ><button class="btn" data-act="reset">Reset ↺</button>
+        </div>
+        <label class="rate"
+          >Speed
+          <select data-speed>
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+          </select></label
+        >
+      </div>
+    </template>
+  <!--
+MIT License
+
+Copyright (c) 2026 Mayank 
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<script>
+"use strict";
+// Lesson text and optional Python listings from the original MIT-licensed atlas.
+const Lessons = [
+  {
+    id: "bubble-sort",
+    name: "Bubble Sort",
+    category: "Sorting",
+    difficulty: "Beginner",
+    tagline: "Small exchanges let the largest values rise to the top.",
+    summary:
+      "Bubble sort compares neighboring values and swaps them when they are out of order. Each full pass moves the largest remaining value to its final position at the right end of the array.",
+    time: "O(n²)",
+    space: "O(1)",
+    steps: [
+      "Start with the first pair of neighboring values.",
+      "If the left value is larger, swap the pair. Move one position to the right.",
+      "At the end of a pass, the largest unsorted value is in its final position.",
+      "Repeat over the remaining values. Stop early if a pass makes no swaps.",
+    ],
+    useCase:
+      "A gentle introduction to comparisons, swaps, and loop invariants. It is also reasonable for very small, nearly sorted inputs when simplicity matters.",
+    caveat:
+      "Quadratic work makes it slow on large inputs. With an early-exit flag, an already sorted array takes O(n) time; the worst case remains O(n²).",
+    python:
+      "def bubble_sort(values):\n    for end in range(len(values) - 1, 0, -1):\n        swapped = False\n        for i in range(end):\n            if values[i] > values[i + 1]:\n                values[i], values[i + 1] = values[i + 1], values[i]\n                swapped = True\n        if not swapped:\n            break\n    return values",
+  },
+  {
+    id: "selection-sort",
+    name: "Selection Sort",
+    category: "Sorting",
+    difficulty: "Beginner",
+    tagline: "Find the minimum. Grow the ordered frontier.",
+    summary:
+      "Selection sort repeatedly finds the smallest value in the unsorted part of an array. It swaps that value into the first unsorted position, growing a sorted prefix one value at a time.",
+    time: "O(n²)",
+    space: "O(1)",
+    steps: [
+      "Treat the first unsorted position as the current minimum.",
+      "Scan the remaining values, updating the minimum whenever you find a smaller value.",
+      "Swap the minimum into the first unsorted position.",
+      "Move the boundary one position right and repeat until everything is sorted.",
+    ],
+    useCase:
+      "Useful for understanding selection and for small inputs where minimizing the number of swaps matters. It performs at most n − 1 swaps.",
+    caveat:
+      "It still scans the unsorted region when the input is already sorted. The usual swapping version is not stable: equal values can change relative order.",
+    python:
+      "def selection_sort(values):\n    for start in range(len(values) - 1):\n        minimum = start\n        for i in range(start + 1, len(values)):\n            if values[i] < values[minimum]:\n                minimum = i\n        if minimum != start:\n            values[start], values[minimum] = values[minimum], values[start]\n    return values",
+  },
+  {
+    id: "insertion-sort",
+    name: "Insertion Sort",
+    category: "Sorting",
+    difficulty: "Beginner",
+    tagline: "Grow an ordered arrangement, one new value at a time.",
+    summary:
+      "Insertion sort builds a sorted region from left to right. It takes the next value, shifts larger values one place to the right, and inserts the saved value into the space that remains.",
+    time: "O(n²)",
+    space: "O(1)",
+    steps: [
+      "The first value begins a sorted region of length one.",
+      "Save the next value as the key.",
+      "Move left through the sorted region, shifting every value larger than the key to the right.",
+      "Place the key in the opening and repeat with the next unsorted value.",
+    ],
+    useCase:
+      "Good for small or nearly sorted arrays. It is stable when only strictly larger values are shifted, preserving the order of equal values.",
+    caveat:
+      "Reverse-sorted inputs require many shifts and O(n²) time. Already sorted inputs take O(n) time because no shifts are needed.",
+    python:
+      "def insertion_sort(values):\n    for i in range(1, len(values)):\n        key = values[i]\n        j = i - 1\n        while j >= 0 and values[j] > key:\n            values[j + 1] = values[j]\n            j -= 1\n        values[j + 1] = key\n    return values",
+  },
+  {
+    id: "merge-sort",
+    name: "Merge Sort",
+    category: "Sorting",
+    difficulty: "Intermediate",
+    tagline: "Divide the problem. Reunite in order.",
+    summary:
+      "Merge sort divides an array into smaller halves until each part has at most one value. It then merges pairs of sorted parts, always taking the smaller available value, until one fully sorted array remains.",
+    time: "O(n log n)",
+    space: "O(n)",
+    steps: [
+      "Divide the input into left and right halves.",
+      "Recursively sort each half; a single value is already sorted.",
+      "Compare the front values of the two sorted halves and copy the smaller one into the output.",
+      "Append any values left over, then continue merging up to the full array.",
+    ],
+    useCase:
+      "A reliable choice when predictable O(n log n) sorting time matters. Taking from the left half on a tie makes this implementation stable.",
+    caveat:
+      "This array implementation needs O(n) additional storage for merging. Its recursive calls also use O(log n) stack space, within the O(n) total bound.",
+    python:
+      "def merge_sort(values):\n    def sort_range(start, end):\n        if end - start <= 1:\n            return\n        mid = (start + end) // 2\n        sort_range(start, mid)\n        sort_range(mid, end)\n        left, right = values[start:mid], values[mid:end]\n        i = j = 0\n        for out in range(start, end):\n            if j == len(right) or (i < len(left) and left[i] <= right[j]):\n                values[out] = left[i]\n                i += 1\n            else:\n                values[out] = right[j]\n                j += 1\n    sort_range(0, len(values))\n    return values",
+  },
+  {
+    id: "linear-search",
+    name: "Linear Search",
+    category: "Searching",
+    difficulty: "Beginner",
+    tagline: "One comparison at a time. Nothing overlooked.",
+    summary:
+      "Linear search checks values one by one until it finds the target or reaches the end of the array. It works on unsorted inputs and returns the first matching index in this implementation.",
+    time: "O(n)",
+    space: "O(1)",
+    steps: [
+      "Start at index 0 with the value you want to find.",
+      "Compare the current value with the target.",
+      "If they match, return the current index. Otherwise advance to the next value.",
+      "If you reach the end without a match, return −1 to mean not found.",
+    ],
+    useCase:
+      "A straightforward choice for small collections, unsorted data, or a single search where sorting first would cost more than checking each value.",
+    caveat:
+      "In the worst case, every value must be checked. For many searches over sorted data, binary search can be much faster.",
+    python:
+      "def linear_search(values, target):\n    for i, value in enumerate(values):\n        if value == target:\n            return i\n    return -1",
+  },
+  {
+    id: "binary-search",
+    name: "Binary Search",
+    category: "Searching",
+    difficulty: "Beginner",
+    tagline: "With every choice, prune half the paths ahead.",
+    summary:
+      "Binary search finds a target in a sorted array by comparing it with the middle value. Each comparison eliminates half of the remaining search interval, making the search much faster as the input grows.",
+    time: "O(log n)",
+    space: "O(1)",
+    steps: [
+      "Begin with low and high bounds covering the sorted array.",
+      "Compute the middle index and compare its value with the target.",
+      "If the middle value is too small, search the right half. If it is too large, search the left half.",
+      "Return the index on a match. If the bounds cross, the target is absent.",
+    ],
+    useCase:
+      "Ideal for repeated lookups in sorted arrays with efficient index access, such as finding a number in an ordered list.",
+    caveat:
+      "The input must already be sorted. Sorting first has its own cost. With duplicate values, this version returns a matching index, not necessarily the first.",
+    python:
+      "def binary_search(values, target):\n    low, high = 0, len(values) - 1\n    while low <= high:\n        middle = low + (high - low) // 2\n        if values[middle] == target:\n            return middle\n        if values[middle] < target:\n            low = middle + 1\n        else:\n            high = middle - 1\n    return -1",
+  },
+  {
+    id: "breadth-first-search",
+    name: "Breadth-first Search",
+    category: "Graphs",
+    difficulty: "Intermediate",
+    tagline: "Explore each nearby branch before venturing farther out.",
+    summary:
+      "Breadth-first search explores a graph level by level from a starting node. A queue remembers discovered nodes, so the oldest waiting node is explored next. A visited set prevents repeated visits and cycles.",
+    time: "O(V + E)",
+    space: "O(V)",
+    steps: [
+      "Mark the starting node as discovered and add it to a queue.",
+      "Remove the node at the front of the queue and visit it.",
+      "Mark each undiscovered neighbor and add it to the back of the queue.",
+      "Repeat until the queue is empty. Only nodes reachable from the start are visited.",
+    ],
+    useCase:
+      "Finds shortest paths by edge count in unweighted graphs when you also record each node’s parent. Useful for degrees of connection and level-by-level exploration.",
+    caveat:
+      "V is the number of vertices and E the number of edges, using an adjacency-list graph. For weighted shortest paths, BFS is not generally sufficient.",
+    python:
+      "from collections import deque\n\ndef breadth_first_search(graph, start):\n    queue = deque([start])\n    discovered = {start}\n    order = []\n    while queue:\n        node = queue.popleft()\n        order.append(node)\n        for neighbor in graph.get(node, []):\n            if neighbor not in discovered:\n                discovered.add(neighbor)\n                queue.append(neighbor)\n    return order",
+  },
+  {
+    id: "depth-first-search",
+    name: "Depth-first Search",
+    category: "Graphs",
+    difficulty: "Intermediate",
+    tagline: "Follow a branch to its tip, then return to the next possibility.",
+    summary:
+      "Depth-first search explores as far as possible along one branch before backtracking. A stack makes the most recently discovered node the next one visited, while a discovered set prevents cycles.",
+    time: "O(V + E)",
+    space: "O(V)",
+    steps: [
+      "Mark the starting node as discovered and push it onto a stack.",
+      "Pop the top node and visit it.",
+      "Push its undiscovered neighbors in reverse order so the first listed neighbor is explored next.",
+      "Continue until the stack is empty, returning to earlier branches as deeper ones end.",
+    ],
+    useCase:
+      "Useful for reachability and exploring connected regions. DFS variants also support cycle detection and topological sorting with additional bookkeeping.",
+    caveat:
+      "Traversal order depends on neighbor order. DFS does not generally find a shortest path. The O(V + E) bound assumes an adjacency-list graph.",
+    python:
+      "def depth_first_search(graph, start):\n    stack = [start]\n    discovered = {start}\n    order = []\n    while stack:\n        node = stack.pop()\n        order.append(node)\n        for neighbor in reversed(graph.get(node, [])):\n            if neighbor not in discovered:\n                discovered.add(neighbor)\n                stack.append(neighbor)\n    return order",
+  },
+];
+
+// Text after | marks the trace event for that line. It is removed from the displayed program.
+const Listings = {
+  "bubble-sort": `function bubbleSort(a) { | init
+  for (let end = a.length - 1; end > 0; end--) {
+    let swapped = false;
+    for (let i = 0; i < end; i++) {
+      if (a[i] > a[i + 1]) { | compare
+        [a[i], a[i + 1]] = [a[i + 1], a[i]]; | swap
+        swapped = true;
+      }
+    }
+    if (!swapped) break; | pass
+  }
+  return a; | done
+}`,
+  "selection-sort": `function selectionSort(a) { | init
+  for (let start = 0; start < a.length - 1; start++) {
+    let min = start;
+    for (let i = start + 1; i < a.length; i++) {
+      if (a[i] < a[min]) { | compare
+        min = i; | min
+      }
+    }
+    if (min !== start) {
+      [a[start], a[min]] = [a[min], a[start]]; | swap
+    }
+  }
+  return a; | done
+}`,
+  "insertion-sort": `function insertionSort(a) { | init
+  for (let i = 1; i < a.length; i++) {
+    const key = a[i]; | key
+    let j = i - 1;
+    while (j >= 0 && a[j] > key) { | compare
+      a[j + 1] = a[j]; | shift
+      j--;
+    }
+    a[j + 1] = key; | place
+  }
+  return a; | done
+}`,
+  "merge-sort": `function mergeSort(a, lo = 0, hi = a.length) { | init
+  if (hi - lo < 2) return a;
+  const mid = Math.floor((lo + hi) / 2); | split
+  mergeSort(a, lo, mid);
+  mergeSort(a, mid, hi);
+  const left = a.slice(lo, mid);
+  const right = a.slice(mid, hi);
+  let i = 0, j = 0;
+  for (let k = lo; k < hi; k++) {
+    if (j === right.length || | compare
+        (i < left.length && left[i] <= right[j])) { | compare
+      a[k] = left[i++]; | left
+    } else {
+      a[k] = right[j++]; | right
+    }
+  }
+  return a; | done
+}`,
+  "linear-search": `function linearSearch(a, target) { | init
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] === target) { | probe
+      return i; | found
+    }
+  }
+  return -1; | miss
+}`,
+  "binary-search": `function binarySearch(a, target) { | init
+  let lo = 0, hi = a.length - 1;
+  while (lo <= hi) {
+    const mid = Math.floor((lo + hi) / 2); | probe
+    if (a[mid] === target) return mid; | found
+    if (a[mid] < target) {
+      lo = mid + 1; | raise
+    } else {
+      hi = mid - 1; | lower
+    }
+  }
+  return -1; | miss
+}`,
+  "breadth-first-search": `function bfs(graph, start) {
+  const queue = [start], seen = new Set(queue); | init
+  const order = [];
+  for (let head = 0; head < queue.length; head++) {
+    const node = queue[head]; | visit
+    order.push(node); | visit
+    for (const next of graph[node]) {
+      if (seen.has(next)) continue;
+      seen.add(next); | add
+      queue.push(next); | add
+    }
+  }
+  return order; | done
+}`,
+  "depth-first-search": `function dfs(graph, start) {
+  const stack = [start], seen = new Set(stack); | init
+  const order = [];
+  while (stack.length) {
+    const node = stack.pop(); | visit
+    order.push(node); | visit
+    for (const next of [...graph[node]].reverse()) {
+      if (seen.has(next)) continue;
+      seen.add(next); | add
+      stack.push(next); | add
+    }
+  }
+  return order; | done
+}`,
+};
+const PythonLines = {
+  "bubble-sort": {
+    init: [1],
+    compare: [5],
+    swap: [6, 7],
+    pass: [8, 9],
+    done: [10],
+  },
+  "selection-sort": { init: [1], compare: [5], min: [6], swap: [8], done: [9] },
+  "insertion-sort": {
+    init: [1],
+    key: [3],
+    compare: [5],
+    shift: [6, 7],
+    place: [8],
+    done: [9],
+  },
+  "merge-sort": {
+    init: [1],
+    split: [5, 6, 7],
+    compare: [11],
+    left: [12, 13],
+    right: [15, 16],
+    done: [18],
+  },
+  "linear-search": { init: [1], probe: [2, 3], found: [4], miss: [5] },
+  "binary-search": {
+    init: [1, 2],
+    probe: [4, 5],
+    found: [6],
+    raise: [7, 8],
+    lower: [9, 10],
+    miss: [11],
+  },
+  "breadth-first-search": {
+    init: [4, 5],
+    visit: [8, 9],
+    add: [12, 13],
+    done: [14],
+  },
+  "depth-first-search": {
+    init: [2, 3],
+    visit: [6, 7],
+    add: [10, 11],
+    done: [12],
+  },
+};
+
+</script>
+<script>
+"use strict";
+// Each generator yields at a teaching step. The recorder snapshots the array before the next mutation.
+const Engine = (() => {
+  const graph = [[1, 2], [0, 3, 4], [0, 5], [1], [1], [2]];
+  const letter = (i) => String.fromCharCode(65 + i);
+  const range = (lo, hi) =>
+    Array.from({ length: Math.max(0, hi - lo) }, (_, i) => lo + i);
+  const question = (ask, choices, answer, why) => ({
+    ask,
+    choices,
+    answer,
+    why,
+  });
+  const action = (
+    key,
+    text,
+    active = [],
+    done = [],
+    quiz = null,
+    waiting = [],
+  ) => ({ key, text, active, done, quiz, waiting });
+
+  function* bubble(a, c) {
+    for (let end = a.length - 1; end > 0; end--) {
+      let swapped = false;
+      const fixed = range(end + 1, a.length);
+      for (let i = 0; i < end; i++) {
+        const pair = [i, i + 1],
+          change = a[i] > a[i + 1];
+        c.comparisons++;
+        yield action(
+          "compare",
+          `Compare ${a[i]} and ${a[i + 1]} at indices ${i} and ${i + 1}.`,
+          pair,
+          fixed,
+          question(
+            `What happens to ${a[i]} and ${a[i + 1]}?`,
+            ["Swap them", "Keep their order"],
+            change ? "Swap them" : "Keep their order",
+            "Swap adjacent values only when the left one is larger.",
+          ),
+        );
+        if (change) {
+          [a[i], a[i + 1]] = [a[i + 1], a[i]];
+          c.swaps++;
+          c.writes += 2;
+          swapped = true;
+          yield action(
+            "swap",
+            `Swap the pair. The larger value moves right to index ${i + 1}.`,
+            pair,
+            fixed,
+          );
+        }
+      }
+      yield action(
+        "pass",
+        swapped
+          ? `${a[end]} has reached its final position.`
+          : "No swaps in this pass. The entire array is sorted.",
+        [],
+        range(swapped ? end : 0, a.length),
+      );
+      if (!swapped) break;
+    }
+  }
+
+  function* selection(a, c) {
+    for (let start = 0; start < a.length - 1; start++) {
+      let min = start;
+      const fixed = range(0, start);
+      for (let i = start + 1; i < a.length; i++) {
+        c.comparisons++;
+        const smaller = a[i] < a[min];
+        yield action(
+          "compare",
+          `Test ${a[i]} against the current minimum ${a[min]}.`,
+          [min, i],
+          fixed,
+          question(
+            "Which index holds the minimum after this test?",
+            [min, i].map(String),
+            String(smaller ? i : min),
+            "A strictly smaller value replaces the current minimum.",
+          ),
+        );
+        if (smaller) {
+          min = i;
+          yield action(
+            "min",
+            `The new minimum is ${a[min]} at index ${min}.`,
+            [min],
+            fixed,
+          );
+        }
+      }
+      if (min !== start) {
+        [a[start], a[min]] = [a[min], a[start]];
+        c.swaps++;
+        c.writes += 2;
+        yield action(
+          "swap",
+          `Place the minimum ${a[start]} at index ${start}.`,
+          [start, min],
+          fixed,
+        );
+      }
+    }
+  }
+
+  function* insertion(a, c) {
+    for (let i = 1; i < a.length; i++) {
+      const key = a[i];
+      let j = i - 1;
+      yield action(
+        "key",
+        `Save ${key} as the key. The prefix to its left is ordered.`,
+        [i],
+        range(0, i),
+      );
+      while (j >= 0) {
+        c.comparisons++;
+        const shift = a[j] > key;
+        yield action(
+          "compare",
+          `Compare ${a[j]} with the saved key ${key}.`,
+          [j],
+          [],
+          question(
+            `Should ${a[j]} shift right?`,
+            ["Shift right", "Stop shifting"],
+            shift ? "Shift right" : "Stop shifting",
+            "Only values larger than the saved key need to move.",
+          ),
+        );
+        if (!shift) break;
+        a[j + 1] = a[j];
+        c.writes++;
+        yield action(
+          "shift",
+          `Shift ${a[j]} to index ${j + 1}. The saved key is still ${key}.`,
+          [j, j + 1],
+        );
+        j--;
+      }
+      a[j + 1] = key;
+      c.writes++;
+      yield action(
+        "place",
+        `Insert ${key} at index ${j + 1}.`,
+        [j + 1],
+        range(0, i + 1),
+      );
+    }
+  }
+
+  function* merge(a, c, lo = 0, hi = a.length) {
+    if (hi - lo < 2) return;
+    const mid = Math.floor((lo + hi) / 2);
+    yield action(
+      "split",
+      `Split indices ${lo}–${hi - 1} into two runs at index ${mid}.`,
+      [lo, mid],
+    );
+    yield* merge(a, c, lo, mid);
+    yield* merge(a, c, mid, hi);
+    const left = a.slice(lo, mid),
+      right = a.slice(mid, hi);
+    let i = 0,
+      j = 0;
+    for (let k = lo; k < hi; k++) {
+      let takeLeft = j === right.length;
+      if (i < left.length && j < right.length) {
+        c.comparisons++;
+        takeLeft = left[i] <= right[j];
+        yield action(
+          "compare",
+          `Compare the run heads ${left[i]} and ${right[j]} in temporary storage.`,
+          [],
+          [],
+          question(
+            "Which run supplies the next value?",
+            ["Left", "Right"],
+            takeLeft ? "Left" : "Right",
+            "Take the smaller head. On a tie, take the left one to preserve order.",
+          ),
+        );
+      }
+      a[k] = takeLeft ? left[i++] : right[j++];
+      c.writes++;
+      yield action(
+        takeLeft ? "left" : "right",
+        `Write ${a[k]} from the ${takeLeft ? "left" : "right"} run into index ${k}.`,
+        [k],
+      );
+    }
+  }
+
+  function* search(a, c, target, binary) {
+    let lo = 0,
+      hi = a.length - 1;
+    while (lo <= hi) {
+      const i = binary ? Math.floor((lo + hi) / 2) : lo;
+      c.comparisons++;
+      const opts = [...new Set([lo, i, hi])].sort((x, y) => x - y).map(String);
+      yield action(
+        "probe",
+        `Check index ${i}. Its value is ${a[i]} and the target is ${target}.`,
+        [i],
+        [],
+        opts.length > 1
+          ? question(
+              "Which index is checked next?",
+              opts,
+              String(i),
+              binary
+                ? "Use the midpoint of the remaining inclusive interval, rounded down."
+                : "Linear search checks the next index from the left.",
+            )
+          : null,
+      );
+      if (a[i] === target) {
+        yield action("found", `Found ${target} at index ${i}.`, [], [i]);
+        return;
+      }
+      if (binary) {
+        c.comparisons++;
+        const greater = a[i] < target;
+        if (greater) lo = i + 1;
+        else hi = i - 1;
+        yield action(
+          greater ? "raise" : "lower",
+          lo <= hi
+            ? `Keep indices ${lo} through ${hi}.`
+            : "The search interval is empty.",
+          range(lo, hi + 1),
+        );
+      } else lo++;
+    }
+    yield action("miss", `Target ${target} is absent. Return −1.`);
+  }
+
+  function* traverse(c, breadth) {
+    const waiting = [0],
+      discovered = new Set([0]),
+      order = [];
+    let front = 0;
+    const pending = () =>
+      breadth ? waiting.slice(front) : waiting.slice().reverse();
+    while (breadth ? front < waiting.length : waiting.length > 0) {
+      const node = breadth ? waiting[front++] : waiting.pop();
+      order.push(node);
+      c.visits++;
+      const opts = [...new Set([node, (node + 1) % 6, (node + 5) % 6])]
+        .sort()
+        .map(letter);
+      yield action(
+        "visit",
+        `Visit ${letter(node)}. Order so far: ${order.map(letter).join(" → ")}.`,
+        [node],
+        [...order],
+        question(
+          "Which node will be visited next?",
+          opts,
+          letter(node),
+          breadth
+            ? "The oldest queued node is next."
+            : "The node on top of the stack is next.",
+        ),
+        pending(),
+      );
+      const neighbors = breadth ? graph[node] : [...graph[node]].reverse();
+      for (const next of neighbors) {
+        if (discovered.has(next)) continue;
+        discovered.add(next);
+        waiting.push(next);
+        yield action(
+          "add",
+          `Discover ${letter(next)} from ${letter(node)} and add it to the ${breadth ? "queue" : "stack"}.`,
+          [next],
+          [...order],
+          null,
+          pending(),
+        );
+      }
+    }
+    yield action(
+      "done",
+      `Traversal complete: ${order.map(letter).join(" → ")}.`,
+      [],
+      [...order],
+    );
+  }
+
+  const numeric = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
+  function parse(raw, targetText, id, sort = false) {
+    const tokens = raw.split(",").map((s) => s.trim());
+    const valid = (s) => numeric.test(s) && Number.isFinite(Number(s));
+    if (tokens.length > 16 || !tokens.every(valid))
+      throw Error("Enter 1–16 finite numbers separated by commas.");
+    const values = tokens.map(Number);
+    if (sort) values.sort((a, b) => a - b);
+    if (id === "binary-search" && values.some((v, i) => v < values[i - 1]))
+      throw Error(
+        "Binary search needs ascending values. Use Sort and apply to order this array.",
+      );
+    const hasTarget = ["linear-search", "binary-search"].includes(id);
+    if (hasTarget && !valid(targetText.trim()))
+      throw Error("Enter a finite number as the search target.");
+    return { values, target: hasTarget ? Number(targetText) : undefined };
+  }
+  function example(id) {
+    return {
+      values: id === "binary-search" ? [2, 3, 4, 6, 7, 9] : [7, 3, 9, 2, 6, 4],
+      target: 6,
+    };
+  }
+  function build(id, input = example(id)) {
+    const a = [...input.values],
+      counts = { comparisons: 0, swaps: 0, writes: 0, visits: 0 };
+    const sorters = {
+      "bubble-sort": bubble,
+      "selection-sort": selection,
+      "insertion-sort": insertion,
+      "merge-sort": merge,
+    };
+    const isGraph = ["breadth-first-search", "depth-first-search"].includes(id);
+    const run = sorters[id]
+      ? sorters[id](a, counts)
+      : isGraph
+        ? traverse(counts, id === "breadth-first-search")
+        : search(a, counts, input.target, id === "binary-search");
+    const frames = [];
+    const record = (step) =>
+      frames.push({ ...step, values: [...a], counts: { ...counts } });
+    record(
+      action(
+        "init",
+        isGraph
+          ? "Start at A. It is discovered and waiting to be visited."
+          : sorters[id]
+            ? "Read the input array. Indices start at zero."
+            : `Search the array for ${input.target}.`,
+        [],
+        [],
+        null,
+        isGraph ? [0] : [],
+      ),
+    );
+    for (const step of run) record(step);
+    if (sorters[id])
+      record(
+        action(
+          "done",
+          "Sorting complete. Every value is in ascending order.",
+          [],
+          range(0, a.length),
+        ),
+      );
+    return frames;
+  }
+  return { build, example, parse, graph, letter };
+})();
+
+</script>
+<script>
+"use strict";
+// A projected 3D mesh drawn with Canvas 2D. Picking uses the same projected faces as the drawing.
+const Spine = (() => {
+  const TAU = Math.PI * 2;
+  const first = [0, 3, 6, 9, 12, 15, 18, 22];
+  const boneName = (i) =>
+    i < 7 ? "C" + (i + 1) : i < 19 ? "T" + (i - 6) : "L" + (i - 18);
+  const station = (i) =>
+    first.reduce(
+      (best, start, k) =>
+        Math.abs(i - (start + 0.5)) < Math.abs(i - (first[best] + 0.5))
+          ? k
+          : best,
+      0,
+    );
+  const pair = (i) => boneName(first[i]) + " / " + boneName(first[i] + 1);
+  function surface(rows, cols, point, list, material) {
+    const rings = Array.from({ length: rows + 1 }, (_, r) =>
+      Array.from({ length: cols }, (_, j) => point(r / rows, (j * TAU) / cols)),
+    );
+    for (let r = 0; r < rows; r++)
+      for (let j = 0; j < cols; j++) {
+        const k = (j + 1) % cols,
+          a = rings[r][j],
+          b = rings[r][k],
+          c = rings[r + 1][k],
+          d = rings[r + 1][j];
+        list.push({ v: [a, b, c, d], material });
+      }
+  }
+  function mesh() {
+    const faces = [];
+    const contour = [
+      [0, -0.24],
+      [0.48, -0.24],
+      [0.68, -0.2],
+      [0.7, -0.12],
+      [0.62, 0.03],
+      [0.66, 0.17],
+      [0.56, 0.23],
+      [0, 0.23],
+    ];
+    surface(
+      contour.length - 1,
+      24,
+      (v, a) => {
+        const [r, y] = contour[Math.round(v * (contour.length - 1))];
+        return [
+          r * Math.sin(a) * (1 + 0.06 * Math.cos(2 * a)),
+          y,
+          0.49 + r * 0.73 * Math.cos(a),
+        ];
+      },
+      faces,
+      "bone",
+    );
+    // The neural arch encloses an open canal behind the vertebral body.
+    surface(
+      8,
+      24,
+      (v, a) => {
+        const u = v * TAU,
+          r = 0.46 + 0.115 * Math.cos(u);
+        return [
+          r * 1.13 * Math.sin(a),
+          0.12 * Math.sin(u),
+          -0.36 + r * Math.cos(a),
+        ];
+      },
+      faces,
+      "bone",
+    );
+    function process(from, to, radius) {
+      const dx = to[0] - from[0],
+        dz = to[2] - from[2],
+        length = Math.hypot(dx, dz);
+      surface(
+        6,
+        10,
+        (v, a) => {
+          const r = radius * Math.sin(Math.PI * v) ** 0.38 * (1 - 0.47 * v);
+          return [
+            from[0] + dx * v + ((r * dz) / length) * Math.cos(a),
+            from[1] + (to[1] - from[1]) * v + r * Math.sin(a),
+            from[2] + dz * v - ((r * dx) / length) * Math.cos(a),
+          ];
+        },
+        faces,
+        "bone",
+      );
+    }
+    for (const side of [-1, 1]) {
+      process([side * 0.39, 0.01, 0.16], [side * 0.48, -0.02, -0.46], 0.2);
+      process([side * 0.36, 0.02, -0.35], [side * 1.35, 0.16, -0.66], 0.19);
+      process([side * 0.42, -0.2, -0.43], [side * 0.54, 0.3, -0.51], 0.19);
+    }
+    process([0, 0.025, -0.66], [0, -0.42, -1.77], 0.23);
+    return faces;
+  }
+  const model = mesh(),
+    disc = [];
+  surface(
+    5,
+    22,
+    (v, a) => {
+      const lat = (v - 0.5) * Math.PI;
+      return [
+        0.63 * Math.cos(lat) * Math.cos(a),
+        0.088 * Math.sin(lat) - 0.39,
+        0.49 + 0.39 * Math.cos(lat) * Math.sin(a),
+      ];
+    },
+    disc,
+    "disc",
+  );
+
+  function mount(figure, selected = -1, profile = false) {
+    const canvas = figure.querySelector("canvas"),
+      ctx = canvas.getContext("2d");
+    const toggle = figure.querySelector(".view-toggle"),
+      label = figure.querySelector(".view-label");
+    if (!ctx) {
+      canvas.replaceWith(
+        "Use the lesson directory to explore all eight stations.",
+      );
+      toggle.hidden = true;
+      return () => {};
+    }
+    const styles = getComputedStyle(document.documentElement);
+    const rgb = (name) =>
+      styles
+        .getPropertyValue(name)
+        .trim()
+        .slice(1)
+        .match(/../g)
+        .map((v) => parseInt(v, 16));
+    const ink = rgb("--ink"),
+      paper = rgb("--paper"),
+      violet = rgb("--violet");
+    const mix = (a, b, t) => a.map((x, i) => x * (1 - t) + b[i] * t);
+    const color = (a, alpha = 1) =>
+      "rgba(" + a.map(Math.round).join(",") + "," + alpha + ")";
+    const ramp = (base, high, strength = 1) =>
+      Array.from({ length: 96 }, (_, j) =>
+        color(mix(base, high, (strength * j) / 95)),
+      );
+    const boneShades = ramp(mix(ink, violet, 0.25), paper);
+    const selectedShades = ramp(
+      mix(ink, violet, 0.64),
+      mix(violet, paper, 0.65),
+    );
+    const discShades = ramp(mix(ink, violet, 0.25), violet, 0.55);
+    let hit = [],
+      focus = -1,
+      raf = 0,
+      scrollAngle = 0,
+      active = true;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const controller = new AbortController(),
+      opts = { signal: controller.signal };
+    function draw() {
+      raf = 0;
+      if (!active) return;
+      const w = canvas.clientWidth,
+        h = canvas.clientHeight;
+      if (!w || !h) return;
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // Scale around the live drawing area between the figure caption and controls.
+      const unit = Math.min((h - 94) / 17.4, w / 12.8),
+        cx = w * 0.46,
+        cy = h * 0.5;
+      const yaw = profile
+        ? 1.55
+        : -1.08 + (selected >= 0 ? selected * 0.62 : 0) + scrollAngle;
+      const sin = Math.sin(yaw),
+        cos = Math.cos(yaw);
+      const tilt = profile ? -0.035 : 0.27;
+      const centers = [],
+        polygons = [];
+      const project = (x, y, z) => {
+        const xx = x * cos + z * sin,
+          depth = z * cos - x * sin,
+          yy = y * 0.96 + depth * 0.27;
+        return [
+          cx + (xx * Math.cos(tilt) + yy * Math.sin(tilt)) * unit,
+          cy - (yy * Math.cos(tilt) - xx * Math.sin(tilt)) * unit,
+          depth * 0.96 - y * 0.27,
+        ];
+      };
+      function guides() {
+        ctx.strokeStyle = color(violet, 0.18);
+        ctx.lineWidth = 0.7;
+        for (const [radius, flatten, rotation] of [
+          [0.37, 0.58, -0.64],
+          [0.33, 0.4, 0.53],
+        ]) {
+          ctx.beginPath();
+          ctx.ellipse(
+            cx,
+            cy,
+            w * radius,
+            Math.min(h * 0.37, w * radius) * flatten,
+            rotation,
+            0,
+            TAU,
+          );
+          ctx.stroke();
+        }
+        ctx.setLineDash([2, 6]);
+        ctx.beginPath();
+        ctx.moveTo(cx, 42);
+        ctx.lineTo(cx, h - 37);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        for (const [fx, fy] of [
+          [0.12, 0.28],
+          [0.84, 0.18],
+          [0.2, 0.76],
+          [0.86, 0.81],
+        ]) {
+          ctx.strokeStyle = color(paper, 0.33);
+          ctx.beginPath();
+          ctx.moveTo(w * fx - 3, h * fy);
+          ctx.lineTo(w * fx + 3, h * fy);
+          ctx.moveTo(w * fx, h * fy - 3);
+          ctx.lineTo(w * fx, h * fy + 3);
+          ctx.stroke();
+        }
+      }
+      guides();
+      for (let i = 0; i < 24; i++) {
+        const t = i / 23,
+          y = (0.5 - t) * 16.2,
+          z = 2.15 * Math.sin(t * TAU * 1.15 - 0.6);
+        const size = 1.02 + 0.63 * t,
+          twist = 0.17 * Math.sin(t * TAU);
+        const xCenter = 0.26 * Math.sin(t * TAU * 1.45);
+        const slope = -0.59 * Math.cos(t * TAU * 1.15 - 0.6);
+        centers.push(project(xCenter, y, z));
+        const local = ([x, bY, bZ]) => {
+          const xp = (x * Math.cos(twist) + bZ * Math.sin(twist)) * size;
+          const zp = (bZ * Math.cos(twist) - x * Math.sin(twist)) * size;
+          return project(
+            xCenter + xp,
+            y + bY * 0.97 + zp * slope * 0.4,
+            z + zp,
+          );
+        };
+        // Six seeded flower clusters stay attached to the posterior processes as the view turns.
+        if ([2, 5, 9, 13, 17, 21].includes(i)) {
+          for (let j = 0; j < 6; j++) {
+            const angle = j * 2.4 + i * 0.83;
+            const flower = local([
+              0.32 * Math.cos(angle),
+              -0.13 + 0.21 * Math.sin(angle),
+              -1.45 - 0.36 * Math.sin(angle * 0.7),
+            ]);
+            polygons.push({
+              flower,
+              depth: flower[2] + 0.05,
+              angle,
+              size: unit * (0.11 + 0.045 * (j % 3)),
+              i,
+            });
+          }
+        }
+        const faces = i === 23 ? model : model.concat(disc);
+        const bonePalette =
+          station(i) === selected || i === focus ? selectedShades : boneShades;
+        const projected = new Map();
+        for (const face of faces) {
+          const points = face.v.map((v) => {
+            if (!projected.has(v)) projected.set(v, local(v));
+            return projected.get(v);
+          });
+          const [a, b, c] = points;
+          const ax = (b[0] - a[0]) / unit,
+            ay = (a[1] - b[1]) / unit,
+            az = b[2] - a[2];
+          const bx = (c[0] - a[0]) / unit,
+            by = (a[1] - c[1]) / unit,
+            bz = c[2] - a[2];
+          let nx = ay * bz - az * by,
+            ny = az * bx - ax * bz,
+            nz = ax * by - ay * bx;
+          const len = Math.hypot(nx, ny, nz);
+          if (len < 0.00001) continue;
+          const orientation = nz < 0 ? -1 : 1;
+          nx *= orientation / len;
+          ny *= orientation / len;
+          nz *= orientation / len;
+          const diffuse = Math.max(0, -0.56 * nx + 0.68 * ny + 0.46 * nz);
+          const rim = Math.pow(1 - nz, 2),
+            shine = Math.pow(
+              Math.max(0, -0.35 * nx + 0.43 * ny + 0.83 * nz),
+              12,
+            );
+          const light = Math.min(
+            0.98,
+            0.05 + 0.62 * diffuse + 0.25 * shine + 0.19 * rim,
+          );
+          const palette = face.material === "disc" ? discShades : bonePalette;
+          const fill = palette[Math.round(light * (palette.length - 1))];
+          polygons.push({
+            points,
+            depth: points.reduce((v, p) => v + p[2], 0) / 4,
+            fill,
+            i,
+            disc: face.material === "disc",
+            minX: Math.min(...points.map((p) => p[0])),
+            maxX: Math.max(...points.map((p) => p[0])),
+            minY: Math.min(...points.map((p) => p[1])),
+            maxY: Math.max(...points.map((p) => p[1])),
+          });
+        }
+      }
+      polygons.sort((a, b) => a.depth - b.depth);
+      for (const f of polygons) {
+        if (f.flower) {
+          const [x, y] = f.flower;
+          for (let petal = 0; petal < 6; petal++) {
+            const a = f.angle + (petal * TAU) / 6;
+            ctx.fillStyle = color(
+              mix(violet, paper, 0.13 + 0.26 * (1 + Math.cos(a))),
+            );
+            ctx.beginPath();
+            ctx.ellipse(
+              x + Math.cos(a) * f.size * 0.65,
+              y + Math.sin(a) * f.size * 0.5,
+              f.size * 0.72,
+              f.size * 0.3,
+              a,
+              0,
+              TAU,
+            );
+            ctx.fill();
+          }
+          ctx.fillStyle = color(violet);
+          ctx.beginPath();
+          ctx.arc(x, y, f.size * 0.28, 0, TAU);
+          ctx.fill();
+          continue;
+        }
+        const [a, b, c, d] = f.points;
+        ctx.beginPath();
+        ctx.moveTo(a[0], a[1]);
+        ctx.lineTo(b[0], b[1]);
+        ctx.lineTo(c[0], c[1]);
+        ctx.lineTo(d[0], d[1]);
+        ctx.closePath();
+        ctx.fillStyle = f.fill;
+        ctx.fill();
+        ctx.lineWidth = 0.45;
+        ctx.strokeStyle = f.fill;
+        ctx.stroke();
+      }
+      hit = polygons.filter((f) => !f.flower);
+      const tags =
+        selected < 0
+          ? [
+              [3, "Cervical", "C1—C7"],
+              [12, "Thoracic", "T1—T12"],
+              [21, "Lumbar", "L1—L5"],
+            ]
+          : [[first[selected], Lessons[selected].name, pair(selected)]];
+      for (const [n, name, sub] of tags) {
+        const [x, y] = centers[n],
+          right = x < w * 0.54,
+          textX = right ? w * 0.735 : w * 0.065;
+        const endX = right ? textX - 5 : textX + Math.min(67, w * 0.16);
+        const edge = x + (right ? 1 : -1) * unit * 1.3,
+          endY = y + (right ? -11 : 11);
+        ctx.strokeStyle = color(violet, 0.63);
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(edge, y);
+        ctx.lineTo(edge + (right ? 8 : -8), endY);
+        ctx.lineTo(endX, endY);
+        ctx.stroke();
+        ctx.fillStyle = color(violet);
+        ctx.beginPath();
+        ctx.arc(edge, y, 1.8, 0, TAU);
+        ctx.fill();
+        ctx.font = "10px ui-monospace, monospace";
+        ctx.fillStyle = color(paper, 0.88);
+        ctx.fillText(name, textX, endY - 4, Math.max(54, w * 0.24));
+        ctx.font = "9px ui-monospace, monospace";
+        ctx.fillStyle = color(violet, 0.85);
+        ctx.fillText(sub, textX, endY + 10);
+      }
+    }
+    function invalidate() {
+      if (!raf && active) raf = requestAnimationFrame(draw);
+    }
+    function boneAt(e) {
+      const box = canvas.getBoundingClientRect(),
+        x = e.clientX - box.left,
+        y = e.clientY - box.top;
+      for (let k = hit.length - 1; k >= 0; k--) {
+        const f = hit[k],
+          p = f.points;
+        if (f.disc || x < f.minX || x > f.maxX || y < f.minY || y > f.maxY)
+          continue;
+        let inside = false;
+        for (let i = 0, j = 3; i < 4; j = i++)
+          if (
+            p[i][1] > y !== p[j][1] > y &&
+            x <
+              ((p[j][0] - p[i][0]) * (y - p[i][1])) / (p[j][1] - p[i][1]) +
+                p[i][0]
+          )
+            inside = !inside;
+        if (inside) return f.i;
+      }
+      return -1;
+    }
+    function setView() {
+      toggle.setAttribute("aria-pressed", String(profile));
+      label.textContent = profile ? "Side profile" : "Oblique view";
+      invalidate();
+    }
+    toggle.addEventListener(
+      "click",
+      () => {
+        profile = !profile;
+        setView();
+      },
+      opts,
+    );
+    canvas.addEventListener(
+      "pointermove",
+      (e) => {
+        if (e.pointerType === "touch") return;
+        const next = boneAt(e);
+        if (next === focus) return;
+        focus = next;
+        canvas.style.cursor = next < 0 ? "default" : "pointer";
+        canvas.title =
+          next < 0 ? "" : boneName(next) + " · " + Lessons[station(next)].name;
+        invalidate();
+      },
+      opts,
+    );
+    canvas.addEventListener(
+      "pointerleave",
+      () => {
+        if (focus !== -1) {
+          focus = -1;
+          invalidate();
+        }
+      },
+      opts,
+    );
+    canvas.addEventListener(
+      "click",
+      (e) => {
+        const n = boneAt(e);
+        if (n >= 0) location.hash = "/algorithms/" + Lessons[station(n)].id;
+      },
+      opts,
+    );
+    // The overview rotates gently as it leaves the viewport. Station selection also rotates the specimen.
+    const scroll = () => {
+      if (motion.matches || profile || selected >= 0) return;
+      const angle = Math.min(window.scrollY / 900, 0.55);
+      if (Math.abs(angle - scrollAngle) > 0.04) {
+        scrollAngle = angle;
+        invalidate();
+      }
+    };
+    window.addEventListener("scroll", scroll, {
+      passive: true,
+      signal: controller.signal,
+    });
+    const observer = new ResizeObserver(invalidate);
+    observer.observe(figure);
+    setView();
+    return () => {
+      active = false;
+      controller.abort();
+      observer.disconnect();
+      cancelAnimationFrame(raf);
+      hit = [];
+    };
+  }
+  return { mount, pair, station, boneName };
+})();
+
+</script>
+<script>
+"use strict";
+const Lab = (() => {
+  const escape = (value) =>
+    String(value).replace(
+      /[&<>"']/g,
+      (char) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[char],
+    );
+  const selectLesson = (id) => Lessons.find((a) => a.id === id);
+  const isGraph = (id) => selectLesson(id).category === "Graphs";
+  const options = Lessons.filter((a) => a.category === "Sorting")
+    .map((a) => '<option value="' + a.id + '">' + a.name + "</option>")
+    .join("");
+  const graphPos = [
+    [145, 27],
+    [88, 79],
+    [211, 79],
+    [45, 140],
+    [130, 140],
+    [228, 140],
+  ];
+  const graphEdges = Engine.graph
+    .flatMap((neighbors, i) =>
+      neighbors
+        .filter((j) => j > i)
+        .map((j) => {
+          const [x1, y1] = graphPos[i],
+            [x2, y2] = graphPos[j];
+          return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+        }),
+    )
+    .join("");
+  function chart(frame, id) {
+    const state = (i) =>
+      frame.active.includes(i)
+        ? "active"
+        : frame.done.includes(i)
+          ? "done"
+          : "idle";
+    if (isGraph(id)) {
+      const nodes = graphPos
+        .map(
+          ([x, y], i) =>
+            `<g class="${state(i)}"><circle cx="${x}" cy="${y}" r="15"/><text x="${x}" y="${y}">${Engine.letter(i)}</text></g>`,
+        )
+        .join("");
+      const waiting = frame.waiting.map(Engine.letter).join(" → ") || "empty";
+      return `<svg class="graph" viewBox="0 0 290 168" role="img" aria-label="Visited nodes: ${frame.done.map(Engine.letter).join(", ") || "none"}">${graphEdges}${nodes}</svg><p class="waiting">${id.startsWith("breadth") ? "Queue · front first" : "Stack · top first"} &nbsp; ${waiting}</p>`;
+    }
+    const numbers = frame.values,
+      max = Math.max(...numbers.map(Math.abs)) || 1;
+    const negative = numbers.some((v) => v < 0),
+      positive = numbers.some((v) => v > 0);
+    const base = negative ? (positive ? 50 : 5) : 95,
+      extent = negative && positive ? 44 : 86;
+    const bars = numbers
+      .map((v, i) => {
+        const h = Math.abs(v / max) * extent,
+          top = v >= 0 ? base - h : base;
+        return `<div class="column ${state(i)}" aria-label="Index ${i}, value ${v}, ${state(i)}"><div class="bar-track"><i class="bar" style="--top:${top}%;--height:${h}%"></i></div><div class="barlab"><b>${v}</b><small>[${i}]</small></div></div>`;
+      })
+      .join("");
+    return `<div class="bars" style="--n:${numbers.length};--base:${base}%">${bars}</div>`;
+  }
+
+  function editor(id) {
+    const search = selectLesson(id).category === "Searching",
+      example = Engine.example(id);
+    return `<details class="box editor" open><summary>Simulation input</summary><form novalidate>
+      <div class="field-row"><label>Array values<input name="values" value="${example.values.join(", ")}" autocomplete="off" spellcheck="false" aria-describedby="input-hint"></label>
+      ${search ? `<label class="target">Search target<input name="target" value="${example.target}" autocomplete="off"></label>` : ""}</div>
+      <p class="hint" id="input-hint">Enter 1–16 numbers separated by commas.${id === "binary-search" ? " Binary search requires ascending order." : ""}</p>
+      <div class="presets"><span class="minor">Presets</span>${["Random", "Already sorted", "Reverse sorted", "Duplicates"].map((n) => `<button class="chip" type="button" data-preset="${n}">${n}</button>`).join("")}</div>
+      <div class="actions"><button class="btn primary" type="submit">Apply input</button>${id === "binary-search" ? '<button class="btn" data-sort type="button">Sort and apply</button>' : ""}<button class="btn" data-example type="button">Restore example</button></div>
+      <p class="status-copy" role="status"></p></form></details>`;
+  }
+
+  function panel(id, side) {
+    const a = selectLesson(id),
+      graph = isGraph(id);
+    return `<section class="box sim-panel" aria-label="${side || a.name} simulation">
+      <div class="box-title">${side ? `<label>${side} algorithm<select data-side="${side}">${options}</select></label>` : "<h2>Simulation</h2>"}<span class="frame-num"></span></div>
+      <div class="chart chart-bg" tabindex="0" aria-label="${graph ? "Graph traversal" : "Array visualization with zero-based indices"}"></div>
+      <div class="legend"><span><i class="key"></i> Idle</span><span><i class="key active"></i> Active</span><span><i class="key done"></i> ${graph ? "Visited" : a.category === "Sorting" ? "Settled" : "Found"}</span></div>
+      <p class="caption" aria-live="polite"></p>
+      ${side ? "" : '<div class="player"></div><div class="predict"><label><input type="checkbox" data-predict> Predict the next step</label><p class="scores"></p><div class="question" hidden></div></div>'}
+      <dl class="metrics">${(graph ? ["visits"] : ["comparisons", "swaps", "writes"]).map((k) => `<div><dt>${k}</dt><dd data-metric="${k}">0</dd></div>`).join("")}</dl>
+      <details class="definitions"><summary>How operations are counted</summary><p>${graph ? "A visit records one node added to the traversal order." : "Comparisons count numeric tests. A swap exchanges two positions and counts as two array writes. Writes count assignments to the working array."}</p></details>
+    </section>`;
+  }
+
+  function mount(root, id) {
+    const compare = id === "compare",
+      original = compare ? "bubble-sort" : id,
+      a = selectLesson(original);
+    let ids = compare ? ["bubble-sort", "merge-sort"] : [id],
+      input = Engine.example(original),
+      traces = [],
+      step = 0;
+    let speed = 1,
+      timer = null,
+      playing = false,
+      language = "JavaScript",
+      pending = null,
+      tried = new Map();
+    const nextLesson = Lessons[(Lessons.indexOf(a) + 1) % Lessons.length];
+    root.innerHTML = `<div class="wrap inside"><a class="back-link" href="#/directory">← Lesson directory</a>
+      <div class="lab-title"><div><p class="eyebrow" style="margin-top:20px"><i class="rule"></i> ${compare ? "Sorting laboratory" : a.category + " laboratory"}</p>
+      <h1>${compare ? "Compare <em>algorithms.</em>" : escape(a.name) + "<em>.</em>"}</h1></div></div>
+      <p class="body-copy">${compare ? "Run two sorting algorithms on the same input. Each tick advances both traces by one step." : escape(a.summary)}</p>
+      <p class="tags">${compare ? "" : `<span>Time <b>${a.time}</b></span><span>Space <b>${a.space}</b></span><span>Level <b>${a.difficulty}</b></span>`}</p>
+      ${isGraph(original) ? "" : editor(original)}
+      ${
+        compare
+          ? `<div class="compare-grid">${panel(ids[0], "Left")}${panel(ids[1], "Right")}</div><div class="box compare-controls"><div class="player"></div><p class="hint">A completed trace holds its final frame. Use operation counts to compare work across algorithms.</p></div>`
+          : `<div class="lesson-layout">${panel(id)}<section class="box"><div class="box-title"><h2>Implementation</h2><label>Language<select data-language><option>JavaScript</option><option>Python</option></select></label></div><p class="minor line-readout"></p><pre class="code" tabindex="0"><code></code></pre></section></div>
+      <section class="notes"><div class="box"><h2>Inside the logic</h2><ol class="body-copy">${a.steps.map((s) => "<li>" + escape(s) + "</li>").join("")}</ol></div><div class="box"><h2>When to use it</h2><p class="body-copy">${escape(a.useCase)}</p><h3>Trade-off</h3><p class="body-copy">${escape(a.caveat)}</p></div></section>
+      <div class="lesson-bottom"><a class="btn" href="#/atlas/${Lessons.indexOf(a) + 1}">← Atlas station</a><a class="btn" href="#/algorithms/${nextLesson.id}">Next · ${nextLesson.name} →</a></div>`
+      }</div>`;
+    const find = (s) => root.querySelector(s);
+    find(".player").append(
+      document.querySelector("#player-controls").content.cloneNode(true),
+    );
+    const slider = find("input[type=range]"),
+      buttons = Object.fromEntries(
+        [...root.querySelectorAll("[data-act]")].map((b) => [b.dataset.act, b]),
+      );
+    const panels = [...root.querySelectorAll(".sim-panel")],
+      predict = find("[data-predict]");
+    panels.forEach((p, i) => {
+      if (compare) p.querySelector("select").value = ids[i];
+    });
+    const controller = new AbortController(),
+      opts = { signal: controller.signal };
+    const duration = () => Math.max(...traces.map((t) => t.length)) - 1;
+    const current = (i) => traces[i][Math.min(step, traces[i].length - 1)];
+    function pause() {
+      playing = false;
+      clearTimeout(timer);
+      timer = null;
+    }
+    function rewind() {
+      pause();
+      step = 0;
+      pending = null;
+      tried = new Map();
+    }
+    function rebuild() {
+      rewind();
+      traces = ids.map((key) => Engine.build(key, input));
+      render();
+    }
+    function renderCode(frame) {
+      const python = language === "Python",
+        marks = [];
+      const rows = (python ? a.python : Listings[id])
+        .split("\n")
+        .map((s, i) => {
+          const [line, event] = s.split(" | ");
+          const on = python
+            ? PythonLines[id][frame.key]?.includes(i + 1)
+            : frame.key === event;
+          if (on) marks.push(i + 1);
+          return `<span class="code-line${on ? " mark" : ""}"><b aria-hidden="true">${i + 1}</b>${escape(line)}</span>`;
+        });
+      find("code").innerHTML = rows.join("");
+      find(".line-readout").textContent =
+        "Active " +
+        (marks.length === 1 ? "line " : "lines ") +
+        marks.join(", ");
+    }
+    function renderChallenge() {
+      const box = find(".question"),
+        scores = find(".scores");
+      scores.textContent = predict.checked
+        ? `${[...tried.values()].filter((v) => v.first).length} / ${tried.size} correct on first try`
+        : "";
+      box.hidden = pending === null;
+      if (box.hidden) {
+        box.replaceChildren();
+        return;
+      }
+      const q = traces[0][pending].quiz,
+        answer = tried.get(pending);
+      const solved =
+        answer?.feedback === "correct" || answer?.feedback === "revealed";
+      const feedback = solved
+        ? (answer.feedback === "correct"
+            ? "Correct. "
+            : "Answer: " + q.answer + ". ") + q.why
+        : answer?.feedback === "wrong"
+          ? "Try again. " + q.why
+          : "";
+      box.innerHTML = `<h3 tabindex="-1">${escape(q.ask)}</h3><div class="actions">${q.choices.map((c, i) => `<button class="btn" data-choice="${i}" ${answer?.feedback ? "disabled" : ""}>${escape(c)}</button>`).join("")}</div><p role="status" class="feedback">${escape(feedback)}</p><div class="actions">${answer?.feedback === "wrong" ? '<button class="chip" data-retry>Retry</button>' : ""}${solved ? '<button class="btn primary" data-continue>Continue →</button>' : '<button class="chip" data-reveal>Reveal answer</button>'}</div>`;
+    }
+    function render() {
+      panels.forEach((p, i) => {
+        const f = current(i),
+          pos = Math.min(step, traces[i].length - 1);
+        p.querySelector(".chart").innerHTML = chart(f, ids[i]);
+        p.querySelector(".caption").textContent = f.text;
+        p.querySelector(".frame-num").textContent =
+          (pos === traces[i].length - 1 ? "Complete · " : "") +
+          "Frame " +
+          (pos + 1) +
+          " / " +
+          traces[i].length;
+        for (const m of p.querySelectorAll("[data-metric]"))
+          m.textContent = f.counts[m.dataset.metric];
+      });
+      if (!compare) {
+        renderCode(current(0));
+        renderChallenge();
+      }
+      slider.min = 0;
+      slider.max = duration();
+      slider.value = step;
+      slider.disabled = pending !== null;
+      slider.setAttribute(
+        "aria-valuetext",
+        `Step ${step + 1} of ${duration() + 1}`,
+      );
+      buttons.play.textContent = playing
+        ? "Pause Ⅱ"
+        : step === duration()
+          ? "Replay ↺"
+          : "Play ▷";
+      buttons.play.disabled = pending !== null;
+      buttons.back.disabled = step === 0 || pending !== null;
+      buttons.next.disabled = step === duration() || pending !== null;
+    }
+    function seek(n) {
+      const dest = Math.min(duration(), Math.max(n, 0));
+      if (predict?.checked && dest > step) {
+        for (let i = step + 1; i <= dest; i++) {
+          if (!traces[0][i].quiz || tried.get(i)?.completed) continue;
+          pause();
+          pending = i;
+          step = i - 1;
+          render();
+          find(".question h3").focus();
+          return;
+        }
+      }
+      step = dest;
+      if (step === duration()) pause();
+      render();
+    }
+    function tick() {
+      clearTimeout(timer);
+      if (playing)
+        timer = setTimeout(() => {
+          seek(step + 1);
+          tick();
+        }, 900 / speed);
+    }
+    function play() {
+      if (playing) pause();
+      else {
+        if (step === duration()) rewind();
+        playing = true;
+        tick();
+      }
+      render();
+    }
+    function apply(sorted) {
+      const form = find(".editor form"),
+        field = form.elements.values,
+        target = form.elements.target;
+      const notice = form.querySelector(".status-copy");
+      try {
+        const value = Engine.parse(
+          field.value,
+          target?.value || "",
+          original,
+          sorted,
+        );
+        form
+          .querySelectorAll("[aria-invalid]")
+          .forEach((el) => el.removeAttribute("aria-invalid"));
+        input = value;
+        field.value = value.values.join(", ");
+        notice.dataset.error = "false";
+        notice.textContent = sorted
+          ? "Input sorted and applied."
+          : "Input applied.";
+        rebuild();
+      } catch (e) {
+        notice.dataset.error = "true";
+        notice.textContent = e.message;
+        const invalid = e.message.includes("target") ? target : field;
+        invalid.setAttribute("aria-invalid", "true");
+        invalid.focus();
+      }
+    }
+    root.addEventListener(
+      "submit",
+      (e) => {
+        e.preventDefault();
+        apply(false);
+      },
+      opts,
+    );
+    root.addEventListener(
+      "input",
+      (e) => {
+        if (e.target === slider) {
+          pause();
+          seek(Number(slider.value));
+        }
+        if (e.target.closest(".editor")) {
+          find(".editor .status-copy").textContent = "";
+          e.target.removeAttribute("aria-invalid");
+        }
+      },
+      opts,
+    );
+    root.addEventListener(
+      "change",
+      (e) => {
+        const el = e.target;
+        if (el.matches("[data-speed]")) {
+          speed = Number(el.value);
+          tick();
+        }
+        if (el.matches("[data-language]")) {
+          language = el.value;
+          renderCode(current(0));
+        }
+        if (el.matches("[data-side]")) {
+          ids[el.dataset.side === "Left" ? 0 : 1] = el.value;
+          rebuild();
+        }
+        if (el === predict) {
+          pending = null;
+          pause();
+          render();
+        }
+      },
+      opts,
+    );
+    root.addEventListener(
+      "click",
+      (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        if (b.dataset.act === "play") play();
+        if (b.dataset.act === "reset") {
+          rewind();
+          render();
+        }
+        if (b.dataset.act === "back" || b.dataset.act === "next") {
+          pause();
+          seek(step + (b.dataset.act === "next" ? 1 : -1));
+        }
+        if (b.hasAttribute("data-sort")) apply(true);
+        if (b.hasAttribute("data-example") || b.hasAttribute("data-preset")) {
+          const form = find(".editor form"),
+            notice = form.querySelector(".status-copy");
+          form
+            .querySelectorAll("[aria-invalid]")
+            .forEach((el) => el.removeAttribute("aria-invalid"));
+          if (b.hasAttribute("data-example")) {
+            input = Engine.example(original);
+            form.elements.values.value = input.values.join(", ");
+            if (form.elements.target) form.elements.target.value = input.target;
+            rebuild();
+            notice.textContent = "Example restored.";
+          } else {
+            const presets = {
+              "Already sorted": [-3, 0, 2, 4, 6, 10],
+              "Reverse sorted": [10, 6, 4, 2, 0, -3],
+              Duplicates: [6, 2, 6, 4, 2, 6],
+            };
+            form.elements.values.value = (
+              presets[b.dataset.preset] ||
+              Array.from(
+                { length: 8 },
+                () => Math.floor(Math.random() * 40) - 10,
+              )
+            ).join(", ");
+            notice.textContent = "Preset ready. Apply input to run it.";
+          }
+          notice.dataset.error = "false";
+        }
+        if (pending === null) return;
+        const q = traces[0][pending].quiz,
+          prev = tried.get(pending);
+        if (b.hasAttribute("data-choice")) {
+          const correct = q.choices[Number(b.dataset.choice)] === q.answer;
+          tried.set(pending, {
+            first: !prev && correct,
+            feedback: correct ? "correct" : "wrong",
+          });
+          renderChallenge();
+          find(correct ? "[data-continue]" : "[data-retry]").focus();
+        }
+        if (b.hasAttribute("data-retry")) {
+          prev.feedback = null;
+          renderChallenge();
+          find("[data-choice]").focus();
+        }
+        if (b.hasAttribute("data-reveal")) {
+          tried.set(pending, { first: false, feedback: "revealed" });
+          renderChallenge();
+          find("[data-continue]").focus();
+        }
+        if (b.hasAttribute("data-continue")) {
+          prev.completed = true;
+          step = pending;
+          pending = null;
+          render();
+          buttons.play.focus();
+        }
+      },
+      opts,
+    );
+    document.addEventListener(
+      "visibilitychange",
+      () => {
+        if (document.hidden && playing) {
+          pause();
+          render();
+        }
+      },
+      opts,
+    );
+    rebuild();
+    return () => {
+      pause();
+      controller.abort();
+    };
+  }
+  return { mount, escape };
+})();
+
+</script>
+<script>
+"use strict";
+(() => {
+  const root = document.querySelector("main"),
+    template = (id) => document.getElementById(id).content.cloneNode(true);
+  const families = [
+    {
+      name: "Sorting",
+      count: 4,
+      title: "Sorting",
+      description: "Place values into order.",
+    },
+    {
+      name: "Searching",
+      count: 2,
+      title: "Searching",
+      description: "Locate a target in an array.",
+    },
+    {
+      name: "Graphs",
+      count: 2,
+      title: "Graph traversal",
+      description: "Visit connected nodes.",
+    },
+  ];
+  function art(i) {
+    const bars = [18, 32, 23, 46, 35, 56, 42]
+      .map(
+        (h, k) =>
+          `<path d="M${8 + k * 11} ${58 - h}v${h}" stroke-width="5" opacity="${0.35 + k * 0.09}"/>`,
+      )
+      .join("");
+    const search =
+      [0, 1, 2, 3, 4]
+        .map(
+          (k) =>
+            `<rect x="${4 + k * 16}" y="24" width="12" height="15" rx="2" opacity="${k === 2 ? 1 : 0.4}"/>`,
+        )
+        .join("") + '<path d="M42 7v11m-4-4 4 4 4-4M42 55V44"/>';
+    const pts = [
+        [10, 30],
+        [34, 13],
+        [33, 48],
+        [60, 24],
+        [72, 48],
+      ],
+      graph =
+        '<path d="m10 30 24-17 26 11 12 24-39 0-23-18m23 18 27-24" opacity=".6"/>' +
+        pts
+          .map(
+            ([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="var(--ink)"/>`,
+          )
+          .join("");
+    return `<svg class="family-art" aria-hidden="true" viewBox="0 0 88 66" fill="none" stroke="var(--violet)" stroke-width="1.8">${[bars, search, graph][i]}</svg>`;
+  }
+  let cleanup = () => {};
+  function home(profile) {
+    root.append(template("home-view"));
+    root.querySelector(".family-grid").innerHTML = families
+      .map(
+        (f, i) =>
+          `<a class="family-card" href="#/directory?category=${f.name}"><div><small>0${f.count} lessons</small><h3>${f.title}</h3></div>${art(i)}</a>`,
+      )
+      .join("");
+    return Spine.mount(root.querySelector("figure"), -1, profile);
+  }
+  function atlas(k, profile) {
+    const a = Lessons[k],
+      fragment = template("home-view"),
+      figure = fragment.querySelector("figure");
+    root.innerHTML = `<div class="wrap hero"><div class="station-copy"><a class="back-link" href="#/">← Atlas overview</a>
+      <p class="eyebrow" style="margin-top:26px"><i class="rule"></i> Station ${String(k + 1).padStart(2, "0")} / 08 · ${Spine.pair(k)}</p><h1>${a.name}<em>.</em></h1><p class="lede">${a.tagline}</p>
+      <p class="tags"><span>${a.category}</span><span>Time <b>${a.time}</b></span><span>${a.difficulty}</span></p>
+      <a class="btn primary" href="#/algorithms/${a.id}">Open simulation ↗</a>
+      <div class="station-pager">${k > 0 ? `<a class="btn" href="#/atlas/${k}">← Previous</a>` : ""}${k < 7 ? `<a class="btn" href="#/atlas/${k + 2}">Next station →</a>` : ""}</div>
+      <div class="station-links" aria-label="Atlas stations">${Lessons.map((l, i) => `<a aria-label="Station ${i + 1}, ${l.name}" href="#/atlas/${i + 1}" ${k === i ? 'aria-current="step"' : ""}>${String(i + 1).padStart(2, "0")}</a>`).join("")}</div></div></div>
+      <section class="wrap collection"><div class="section-head"><div><p class="eyebrow"><i class="rule"></i> Vertebral atlas</p><h2>Station index<span>.</span></h2></div></div><div class="lesson-grid">${Lessons.map((l, i) => `<a class="lesson-card" href="#/atlas/${i + 1}"><small class="mono">${Spine.pair(i)}</small><h2>${l.name}</h2><span class="text-link">View station →</span></a>`).join("")}</div></section>`;
+    root.querySelector(".hero").append(figure);
+    // Scroll inside the specimen to travel between stations. Normal page scrolling stays available outside it.
+    let last = 0;
+    const listener = (e) => {
+      if (Math.abs(e.deltaY) < 12 || Math.abs(e.deltaX) > Math.abs(e.deltaY))
+        return;
+      const next = k + Math.sign(e.deltaY);
+      if (next < 0 || next > 7) return;
+      e.preventDefault();
+      if (
+        performance.now() - last < 650 ||
+        performance.now() - atlas.lastMove < 650
+      )
+        return;
+      last = atlas.lastMove = performance.now();
+      location.hash = "/atlas/" + (next + 1);
+    };
+    figure.addEventListener("wheel", listener, { passive: false });
+    const release = Spine.mount(figure, k, profile);
+    return () => {
+      figure.removeEventListener("wheel", listener);
+      release();
+    };
+  }
+  atlas.lastMove = -1000;
+  function directory(params) {
+    root.append(template("directory-view"));
+    const form = root.querySelector("form"),
+      fields = form.elements;
+    for (const key of ["q", "category", "difficulty"])
+      fields[key].value = params.get(key) || "";
+    const normalize = (s) =>
+      s
+        .toLowerCase()
+        .replace(/[-\s]+/g, " ")
+        .trim();
+    function filter(write) {
+      const q = normalize(fields.q.value),
+        cat = fields.category.value,
+        level = fields.difficulty.value;
+      const rows = Lessons.filter(
+        (l) =>
+          normalize(l.name).includes(q) &&
+          (!cat || l.category === cat) &&
+          (!level || l.difficulty === level),
+      );
+      root.querySelector(".results").textContent =
+        rows.length + " of 8 lessons";
+      root.querySelector(".lesson-grid").innerHTML =
+        rows
+          .map(
+            (l) =>
+              `<a class="lesson-card" href="#/algorithms/${l.id}"><div class="card-top"><span class="mono">${l.category}</span><span class="difficulty">${l.difficulty}</span></div><h2>${l.name}</h2><p>${l.tagline}</p><footer><span>${l.time} time · ${l.space} space</span><span>Open ↗</span></footer></a>`,
+          )
+          .join("") ||
+        '<div class="box"><h2>No matching lessons</h2><p class="body-copy">Try another name or clear the filters.</p></div>';
+      form.querySelector("[type=reset]").disabled =
+        !fields.q.value && !cat && !level;
+      if (write) {
+        const query = new URLSearchParams();
+        for (const key of ["q", "category", "difficulty"])
+          if (fields[key].value) query.set(key, fields[key].value);
+        const hash = "#/directory" + (query.size ? "?" + query : "");
+        try {
+          history.replaceState(null, "", hash);
+        } catch {
+          /* Some file viewers restrict history updates. */
+        }
+      }
+    }
+    form.addEventListener("input", () => filter(true));
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      filter(true);
+    });
+    form.addEventListener("reset", (e) => {
+      e.preventDefault();
+      for (const key of ["q", "category", "difficulty"]) fields[key].value = "";
+      filter(true);
+    });
+    filter(false);
+    return () => {};
+  }
+  function route() {
+    cleanup();
+    root.replaceChildren();
+    const [path, query = ""] = (location.hash.slice(1) || "/").split("?"),
+      params = new URLSearchParams(query);
+    const profile =
+      (params.get("view") ||
+        new URLSearchParams(location.search).get("view")) === "side";
+    let nav = "atlas",
+      title = "Algorithm atlas";
+    if (path === "/") cleanup = home(profile);
+    else if (/^\/atlas\/[1-8]$/.test(path)) {
+      const k = Number(path.at(-1)) - 1;
+      cleanup = atlas(k, profile);
+      title = Lessons[k].name + " · Atlas";
+    } else if (path === "/directory") {
+      nav = "directory";
+      title = "Lesson directory";
+      cleanup = directory(params);
+    } else if (path === "/compare") {
+      nav = "compare";
+      title = "Compare algorithms";
+      cleanup = Lab.mount(root, "compare");
+    } else if (
+      path.startsWith("/algorithms/") &&
+      Lessons.some((l) => l.id === path.slice("/algorithms/".length))
+    ) {
+      nav = "directory";
+      const id = path.slice("/algorithms/".length);
+      title = Lessons.find((l) => l.id === id).name;
+      cleanup = Lab.mount(root, id);
+    } else {
+      title = "Page not found";
+      nav = "";
+      cleanup = () => {};
+      root.innerHTML =
+        '<div class="wrap inside"><h1>Page not found.</h1><a class="btn" href="#/">Return to the atlas →</a></div>';
+    }
+    document.title = title + " · AlgoVision";
+    for (const a of document.querySelectorAll("[data-nav]")) {
+      if (a.dataset.nav === nav) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    }
+    window.scrollTo(0, 0);
+    root.focus({ preventScroll: true });
+  }
+  document.querySelector(".skip").addEventListener("click", (e) => {
+    e.preventDefault();
+    root.focus();
+  });
+  addEventListener("hashchange", route);
+  route();
+})();
+
+</script>
+</body>
+</html>
