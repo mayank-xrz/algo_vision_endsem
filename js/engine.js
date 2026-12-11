@@ -196,6 +196,50 @@ const Engine = (() => {
     }
   }
 
+  function* search(a, c, target, binary) {
+    let lo = 0,
+      hi = a.length - 1;
+    while (lo <= hi) {
+      const i = binary ? Math.floor((lo + hi) / 2) : lo;
+      c.comparisons++;
+      const opts = [...new Set([lo, i, hi])].sort((x, y) => x - y).map(String);
+      yield action(
+        "probe",
+        `Check index ${i}. Its value is ${a[i]} and the target is ${target}.`,
+        [i],
+        [],
+        opts.length > 1
+          ? question(
+              "Which index is checked next?",
+              opts,
+              String(i),
+              binary
+                ? "Use the midpoint of the remaining inclusive interval, rounded down."
+                : "Linear search checks the next index from the left.",
+            )
+          : null,
+      );
+      if (a[i] === target) {
+        yield action("found", `Found ${target} at index ${i}.`, [], [i]);
+        return;
+      }
+      if (binary) {
+        c.comparisons++;
+        const greater = a[i] < target;
+        if (greater) lo = i + 1;
+        else hi = i - 1;
+        yield action(
+          greater ? "raise" : "lower",
+          lo <= hi
+            ? `Keep indices ${lo} through ${hi}.`
+            : "The search interval is empty.",
+          range(lo, hi + 1),
+        );
+      } else lo++;
+    }
+    yield action("miss", `Target ${target} is absent. Return −1.`);
+  }
+
   const numeric = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
   function parse(raw, targetText, id, sort = false) {
     const tokens = raw.split(",").map((s) => s.trim());
@@ -229,8 +273,7 @@ const Engine = (() => {
       "merge-sort": merge,
     };
     const sorter = sorters[id];
-    if (!sorter) throw Error("Unknown sorting lesson.");
-    const run = sorter(a, counts);
+    const run = sorter ? sorter(a, counts) : search(a, counts, input.target, id === "binary-search");
     const frames = [];
     const record = (step) =>
       frames.push({ ...step, values: [...a], counts: { ...counts } });
