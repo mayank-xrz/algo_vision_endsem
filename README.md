@@ -36,3 +36,17 @@ The surface shades, borders, and specimen lighting mix these same three colors. 
 ## Run the algorithm checks
 
 With Node.js installed, run `node --test tests/algorithms.test.cjs` from this folder. The suite runs 512 trace and listing cases and checks input validation, counter consistency, code-line coverage, and prediction answers.
+
+## Web development topics used
+
+| Topic | Where to see it in the project |
+| --- | --- |
+| Semantic HTML and accessible forms | The page uses landmarks, labeled controls, a skip link, live announcements, and a keyboard-accessible range input. |
+| HTML templates, Canvas and SVG | The homepage, directory and playback controls reuse templates. Canvas draws the spine, and SVG draws the traversal graph. |
+| CSS foundations | Selectors, the box model, spacing, typography, pseudo-elements, hover states and visible focus rings shape the interface. |
+| Responsive and advanced CSS | Grid and Flexbox arrange panels. Media queries reflow them on mobile. `clamp()` scales type. Custom properties and `color-mix()` derive surface shades from the homepage palette. |
+| JavaScript fundamentals | Functions, arrays, objects, destructuring, spread syntax and array methods transform lesson data and filter the directory. |
+| DOM manipulation and events | An input event filters lessons. A click on Next updates the chart, explanation, counters, slider and highlighted code. |
+| Generators, recursion and snapshots | Each algorithm yields trace events. Merge sort delegates to recursive generators with `yield*`. The recorder copies values and counters so earlier steps remain available. |
+| Playback state and routing | Timers drive autoplay. Hash routes and `URLSearchParams` support direct lesson links and shareable directory filters. |
+| Graphics and the browser lifecycle | The renderer projects 3D geometry onto Canvas 2D, sorts faces by depth, and tests pointer positions against visible faces. `requestAnimationFrame`, `ResizeObserver` and `AbortController` handle redraws, resizing and listener cleanup. |
