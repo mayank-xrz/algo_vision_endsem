@@ -1,0 +1,126 @@
+"use strict";
+// Each generator yields at a teaching step. The recorder snapshots the array before the next mutation.
+const Engine = (() => {
+  const graph = [[1, 2], [0, 3, 4], [0, 5], [1], [1], [2]];
+  const letter = (i) => String.fromCharCode(65 + i);
+  const range = (lo, hi) =>
+    Array.from({ length: Math.max(0, hi - lo) }, (_, i) => lo + i);
+  const question = (ask, choices, answer, why) => ({
+    ask,
+    choices,
+    answer,
+    why,
+  });
+  const action = (
+    key,
+    text,
+    active = [],
+    done = [],
+    quiz = null,
+    waiting = [],
+  ) => ({ key, text, active, done, quiz, waiting });
+
+  function* bubble(a, c) {
+    for (let end = a.length - 1; end > 0; end--) {
+      let swapped = false;
+      const fixed = range(end + 1, a.length);
+      for (let i = 0; i < end; i++) {
+        const pair = [i, i + 1],
+          change = a[i] > a[i + 1];
+        c.comparisons++;
+        yield action(
+          "compare",
+          `Compare ${a[i]} and ${a[i + 1]} at indices ${i} and ${i + 1}.`,
+          pair,
+          fixed,
+          question(
+            `What happens to ${a[i]} and ${a[i + 1]}?`,
+            ["Swap them", "Keep their order"],
+            change ? "Swap them" : "Keep their order",
+            "Swap adjacent values only when the left one is larger.",
+          ),
+        );
+        if (change) {
+          [a[i], a[i + 1]] = [a[i + 1], a[i]];
+          c.swaps++;
+          c.writes += 2;
+          swapped = true;
+          yield action(
+            "swap",
+            `Swap the pair. The larger value moves right to index ${i + 1}.`,
+            pair,
+            fixed,
+          );
+        }
+      }
+      yield action(
+        "pass",
+        swapped
+          ? `${a[end]} has reached its final position.`
+          : "No swaps in this pass. The entire array is sorted.",
+        [],
+        range(swapped ? end : 0, a.length),
+      );
+      if (!swapped) break;
+    }
+  }
+
+  const numeric = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
+  function parse(raw, targetText, id, sort = false) {
+    const tokens = raw.split(",").map((s) => s.trim());
+    const valid = (s) => numeric.test(s) && Number.isFinite(Number(s));
+    if (tokens.length > 16 || !tokens.every(valid))
+      throw Error("Enter 1–16 finite numbers separated by commas.");
+    const values = tokens.map(Number);
+    if (sort) values.sort((a, b) => a - b);
+    if (id === "binary-search" && values.some((v, i) => v < values[i - 1]))
+      throw Error(
+        "Binary search needs ascending values. Use Sort and apply to order this array.",
+      );
+    const hasTarget = ["linear-search", "binary-search"].includes(id);
+    if (hasTarget && !valid(targetText.trim()))
+      throw Error("Enter a finite number as the search target.");
+    return { values, target: hasTarget ? Number(targetText) : undefined };
+  }
+  function example(id) {
+    return {
+      values: id === "binary-search" ? [2, 3, 4, 6, 7, 9] : [7, 3, 9, 2, 6, 4],
+      target: 6,
+    };
+  }
+  function build(id, input = example(id)) {
+    const a = [...input.values],
+      counts = { comparisons: 0, swaps: 0, writes: 0, visits: 0 };
+    const sorters = {
+      "bubble-sort": bubble,
+    };
+    const sorter = sorters[id];
+    if (!sorter) throw Error("Unknown sorting lesson.");
+    const run = sorter(a, counts);
+    const frames = [];
+    const record = (step) =>
+      frames.push({ ...step, values: [...a], counts: { ...counts } });
+    record(
+      action(
+        "init",
+        sorter ? "Read the input array. Indices start at zero." : `Search the array for ${input.target}.`,
+        [],
+        [],
+        null,
+        [],
+      ),
+    );
+    for (const step of run) record(step);
+    if (sorters[id])
+      record(
+        action(
+          "done",
+          "Sorting complete. Every value is in ascending order.",
+          [],
+          range(0, a.length),
+        ),
+      );
+    return frames;
+  }
+  return { build, example, parse, graph, letter };
+})();
